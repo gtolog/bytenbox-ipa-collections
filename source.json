@@ -2,20 +2,21 @@
   "name": "BytenBox",
   "identifier": "com.github.gtolog.bytenbox.ipa.collections",
   "subtitle": "BytenBox for BariStore",
-  "description": "GestaltX and Facet official releases for BariStore.",
+  "description": "Personal IPA collections for BariStore.",
   "website": "https://github.com/gtolog/bytenbox-ipa-collections",
   "tintColor": "5856D6",
   "featuredApps": [
     "com.huami.gestultx",
-    "com.huami.facet"
+    "com.huami.facet",
+    "com.anonymous.musicfree"
   ],
   "apps": [
     {
       "name": "GestaltX",
       "bundleIdentifier": "com.huami.gestultx",
       "developerName": "huamidev",
-      "subtitle": "MobileGestalt 编辑工具",
-      "localizedDescription": "GestaltX 是一款 MobileGestalt 编辑工具，支持设备信息及系统相关配置的个性化修改。",
+      "subtitle": "适用于 iPhone 和 iPad 的 MobileGestalt 编辑工具，由 huamidev 开发。",
+      "localizedDescription": "适用于 iPhone 和 iPad 的 MobileGestalt 编辑工具，由 huamidev 开发。",
       "category": "utilities",
       "tintColor": "5856D6",
       "versions": [
@@ -38,8 +39,8 @@
       "name": "Facet",
       "bundleIdentifier": "com.huami.facet",
       "developerName": "huamidev",
-      "subtitle": "iOS 系统个性化工具",
-      "localizedDescription": "Facet 是一款 iOS 系统个性化工具，提供多种系统外观和界面定制功能。",
+      "subtitle": "适用于 iPhone 的系统自定义工具：钱包卡面、自定义应用图标、应用红点角标、状态栏覆盖、原生相机开关、系统调整、通话…",
+      "localizedDescription": "适用于 iPhone 的系统自定义工具：钱包卡面、自定义应用图标、应用红点角标、状态栏覆盖、原生相机开关、系统调整、通话录音静音、快捷指令与控制中心小组件。支持 iOS 26.0–27.4 beta 以及巨魔（TrollStore）设备。由 huamidev 开发。",
       "category": "utilities",
       "tintColor": "007AFF",
       "versions": [
@@ -57,6 +58,30 @@
         "privacy": {}
       },
       "iconURL": "https://raw.githubusercontent.com/gtolog/bytenbox-ipa-collections/main/icons/Facet.png"
+    },
+    {
+      "name": "MusicFree",
+      "bundleIdentifier": "com.anonymous.musicfree",
+      "developerName": "zhuguibiao",
+      "subtitle": "中文 | English",
+      "localizedDescription": "中文 | English\n更多信息请参考原项目\n> 基于 MusicFree 修改和适配的 iOS 版本，提供可用的 IPA 安装包。",
+      "category": "music",
+      "tintColor": "FF6B35",
+      "versions": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-15T06:52:01Z",
+          "localizedDescription": "**[下载 MusicFree 1.0.1 IPA（20.1 MiB）](https://github.com/zhuguibiao/MusicFree-ios/releases/download/v1.0.1-ios/MusicFree-v1.0.1-ios.ipa)** · [下载 SHA-256 校验文件](https://github.com/zhuguibiao/MusicFree-ios/releases/download/v1.0.1-ios/MusicFree-v1.0.1-ios.ipa.sha256)\n\niPhone 和 iPad 共用同一个未签名安装包，适用于 **iOS / iPadOS 16.4 及以上版本**。请下载 `MusicFree-v1.0.1-ios.ipa`，自行签名后安装。\n\n<details>\n<summary>校验安装包</summary>\n\n将 IPA 和校验文件保存到同一目录，在该目录打开 macOS 终端，签名前运行以下命令。\n\n```bash\nshasum -a 256 -c MusicFree-v1.0.1-ios.ipa.sha256\n```\n\n原包的 SHA-256 为 `bcd4d2349331d94dd15e56eea342eb3d62993f9039a81e57cac7ade508094ca9`。\n\n</details>\n\n## 从 0.6.2 升级前\n\n- 请先将重要下载加入歌单，并另存音频文件。旧版 JSON 备份只包含歌单和插件信息，不包含歌曲音频。\n- 使用同一账号和应用标识覆盖安装，**请勿先删除旧 App**。\n- 升级后，下载管理可能显示 0 首。旧文件仍可能通过原歌单或收藏播放。批量重新下载可能生成重复文件，占用额外空间。\n\n## 本版更新\n\n- 同步 [MusicFree Android 1.0.1](https://github.com/maotoumao/MusicFree/releases/tag/v1.0.1) 的新版界面、逐字歌词、翻译和音译显示。\n- 新增 iOS 原生播放与磁盘缓存，支持后台播放、锁屏控制和 B 站 `.m4s` 音频。\n- 新增离线下载管理，支持并发下载、暂停、断点续传和音频标签写入。\n- 新增 5 段均衡器，提供 9 种预设和自定义调节。\n- 改进覆盖安装后的文件路径识别、从「文件」打开音频时的本地保存，以及本机和 WebDAV 恢复歌单时的排序。\n\n## 已知问题\n\n在模拟器上，恢复上次播放队列后切歌偶尔会停在 0 秒。此现象也可能在同一版本重启后出现。\n\n[安装说明与功能差异](https://github.com/zhuguibiao/MusicFree-ios/blob/v1.0.1-ios/readme.md) · [English guide](https://github.com/zhuguibiao/MusicFree-ios/blob/v1.0.1-ios/readme-en.md)",
+          "downloadURL": "https://github.com/zhuguibiao/MusicFree-ios/releases/download/v1.0.1-ios/MusicFree-v1.0.1-ios.ipa",
+          "size": 21056188,
+          "sha256": "bcd4d2349331d94dd15e56eea342eb3d62993f9039a81e57cac7ade508094ca9"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "iconURL": "https://raw.githubusercontent.com/gtolog/bytenbox-ipa-collections/main/icons/MusicFree.png"
     }
   ],
   "news": []

@@ -614,8 +614,8 @@
       "category": "music",
       "versions": [
         {
-          "version": "1.0",
-          "buildVersion": "1",
+          "version": "6.3.0",
+          "buildVersion": "6.3.0",
           "date": "2026-12-25T16:44:32Z",
           "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v6.3.0/Spotube-ios.ipa",
           "size": 49096748,
@@ -624,8 +624,8 @@
           "localizedDescription": "### Features\r\n\r\n- **plugin**: Add WebView-based plugin configuration API and UI\r\n- **lyrics**: Animated word-synced lyrics view and syllable timing in the plugin API\r\n- **player**: Show animated lyrics in the expanded-player preview card\r\n- **playback**: Add match scoring guardrails, cross-script parallel ISRC & album-art dHash tiebreaker\r\n- **ios**: Implement CoreGraphics album-art dHash decoder for platform parity\r\n- **playback**: Lazy AddToQueue/PlayNext chaining and remote-control scroll paging\r\n- **desktop**: Replace vlcj with Rust audio engine\r\n- **desktop**: Replace vlcj with Rust audio engine\r\n- Cross-platform network connectivity monitor and automatic playback recovery ([#3350](https://github.com/team-spotube/spotube/issues/3350))\r\n- Cache DASH and HLS tracks while they play\r\n- Play and measure MPEG-TS on desktop\r\n- Have the next DASH or HLS track cached and measured before it plays\r\n- Add local logs, crash reports and GitHub issue reporting\r\n\r\n### Bug Fixes\r\n\r\n- **ios**: Replace JVM-only MutableMap.putIfAbsent in RealNewPipeAudioAPI\r\n- **plugin**: Harden plugin id derivation, update identity checks, and HTTP logging\r\n- **desktop**: Pin Rust 1.99.1, fix light titlebar controls, and bundle VLC equalizer plugin\r\n- **desktop**: Reduce GPU memory from Skiko cache and coverflow layers\r\n- **desktop**: Scale GPU cache limit with display size\r\n- **desktop**: Make first play reliable and use native PulseAudio output on Linux\r\n- **desktop**: Address rust audio engine review findings\r\n- **desktop**: Stop idle memory growth from audio polling\r\n- **desktop**: Address audio engine source and retry review findings\r\n- **desktop**: Use low-latency PulseAudio buffer for responsive controls\r\n- **desktop**: Resolve audio engine, streaming, and player review issues\r\n- Resolve 6.2.0 bug triage batch (desktop clipboard, audio, Media3, queue & UI) ([#3349](https://github.com/team-spotube/spotube/issues/3349))\r\n- Play DASH and HLS streams on every platform\r\n- Address DASH review findings\r\n- Encode track ids in proxy urls\r\n- Keep track ids from breaking proxied manifests\r\n- Address segment cache review findings\r\n- Address HLS and WebM review findings\r\n- Load lazy queue batches one at a time ([#3364](https://github.com/team-spotube/spotube/issues/3364))\r\n- Keep a queue started right after launch ([#3365](https://github.com/team-spotube/spotube/issues/3365))\r\n- Hide the sidebar scrollbar when the menu fits ([#3366](https://github.com/team-spotube/spotube/issues/3366))\r\n- Never start a paused queue on Android ([#3367](https://github.com/team-spotube/spotube/issues/3367))\r\n- **android**: Request ACCESS_LOCAL_NETWORK for remote control on Android 17 ([#3352](https://github.com/team-spotube/spotube/issues/3352))\r\n- Keep log redaction fast on iOS\r\n- **ios**: Make the crash report subscriber a class so the app builds\r\n- **test**: Fix JS, JVM, and iOS CI test failures\r\n- **plugin**: Fall back to GitHub web latest release when API rate-limited\r\n- **flatpak**: Sync fork in "
         },
         {
-          "version": "1.0",
-          "buildVersion": "1",
+          "version": "6.2.0",
+          "buildVersion": "6.2.0",
           "date": "2026-12-08T03:28:41Z",
           "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v6.2.0/Spotube-ios.ipa",
           "size": 47659467,
@@ -634,8 +634,8 @@
           "localizedDescription": "# **Spotube 6.2.0 is out** 🎧\r\n\r\n## Highlights\r\n\r\n🎚 **Crossfade**: blend tracks into each other (2–12 s). Off by default, under Settings › Playback.\r\n⚡ **Smart transitions**: skips silence between tracks, follows a track's own fade-out and plays albums without gaps. On by default.\r\n🔊 **Loudness normalization**: Quiet, Normal or Loud, so tracks play at a similar volume. Off by default.\r\n🎛 **10-band equalizer** with presets, the same on every platform\r\n🔈 **Audio output picker**: choose where the sound goes, with a separate EQ curve per output\r\n📤 **Playlist import/export**: M3U8, JSPF and CSV\r\n🔌 **Plugins**: a guided first-run tutorial, plus a WebSocket API for plugin developers\r\n\r\n### Features\r\n\r\n- Context menus, queue actions, alternative track search, scroll/sheet/download fixes\r\n- **playlist**: Single & bulk playlist import/export (M3U8, JSPF, CSV) ([#3288](https://github.com/team-spotube/spotube/issues/3288))\r\n- **player**: 10-band equalizer on all platforms ([#3289](https://github.com/team-spotube/spotube/issues/3289))\r\n- **player**: Crossfade between tracks on all platforms ([#3291](https://github.com/team-spotube/spotube/issues/3291))\r\n- **player**: Smart transitions, loudness normalization and audio output switching ([#3295](https://github.com/team-spotube/spotube/issues/3295))\r\n- **github**: Add support for fetching custom social preview images from GitHub repositories\r\n- **audio**: Add support for accessing current audio route in iOS\r\n- **welcome**: Add Appearance tab to onboarding\r\n- **plugin**: Add first-run guided plugin tutorial and unify install dialog\r\n- **plugin**: Add WebSocketAPI and Spotr WebSocket client ([#3300](https://github.com/team-spotube/spotube/issues/3300))\r\n- **normalization**: Enhance loudness normalization with smooth gain ramping and improved fallback logic\r\n- **flatpak**: Update release asset fetching to use GitHub API with new tag pattern\r\n\r\n### Bug Fixes\r\n\r\n- Resolve pending v6 Compose Multiplatform bugs\r\n- Resolve Jam button visibility and WebView JS bridge bugs\r\n- **local-tracks**: Fix search filtering inside folders and at root\r\n- **player**: Use Iconsax icons and open audio output menu above player bar\r\n\r\n**Release Notes**: https://spotube.org/blog/release-note-v6.2.0\r\n**Full Changelog**: https://github.com/team-spotube/spotube/compare/v6.1.0...v6.2.0"
         },
         {
-          "version": "1.0",
-          "buildVersion": "1",
+          "version": "6.1.0",
+          "buildVersion": "6.1.0",
           "date": "2026-12-01T08:58:44Z",
           "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v6.1.0/Spotube-ios.ipa",
           "size": 46848748,
@@ -644,8 +644,8 @@
           "localizedDescription": "# 🎉 Spotube 6.1.0 is here!\r\n\r\n### Features\r\n\r\n- **homebrew**: Add Homebrew support for Spotube with Apple silicon DMG\r\n- **publishing**: Enhance packaging version handling for releases and improve tag management\r\n- **macos**: Add Intel mac DMG build\r\n- **player**: Add copy button for the matched track URL in track details\r\n- **shortcuts**: Add in-app keyboard shortcuts\r\n- **theming**: Installable JSON theme packages with fonts, icons and full brush control\r\n- **theming**: Add the built-in Modern theme and warn about unknown theme properties\r\n- **theming**: Flat Modern hover/dock/dropdown/dialog, Lucide icons, global interaction style\r\n- **settings**: Themes are their own page on compact screens\r\n- **theming**: Theme parameters, user-adjustable settings a theme offers\r\n- **themes**: Millennium is one theme with an accent choice\r\n- **theming**: Themes can paint an app-wide background\r\n- **theming**: Icon packs restyle every icon\r\n- **theming**: Semver theme schema, JSON Schema and a GitHub topic link\r\n- **themes**: Icon packs from PNGs (schema 1.1.0), so any icon library works\r\n- **themes**: Discover themes on GitHub, update checks; Appearance page on compact screens\r\n- **themes**: Cleaner Appearance page\r\n- **themes**: Check the selected theme for updates automatically; bigger install button\r\n- **themes**: Theme the app's own components (schema 1.3.0)\r\n- **theme-discovery**: Implement GitHub rate limiting handling and add tests\r\n- **library**: Local playlists, albums and artists for on-device tracks\r\n- **plugin**: Expose NewPipe host API\r\n- **library**: Add local music file explorer\r\n- **theme**: Themable panel and bevel fills (schema 1.4.0)\r\n- **network**: Shared GitHubClient with persistent cache and rate limiting\r\n\r\n### Bug Fixes\r\n\r\n- **flatpak**: Enhance tray icon and media key support, add Discord Rich Presence integration\r\n- **remote**: Pick a reachable IPv4 address for discovered devices\r\n- **settings**: Theme rows react to hover, press and selection\r\n- **nav**: Register every route for state saving\r\n- **i18n**: Stop showing backslashes before quotes\r\n- **library**: Align local collections with shared collection layout\r\n- **library**: Align source filter with toolbar search field\r\n- **library**: Harden local file browser actions and indexing\r\n- **ios**: Compile local music browser on Kotlin/Native\r\n- Update website URL from spotube.cc to spotube.org across various files\r\n- **plugin**: Treat only major plugin API bumps as breaking\r\n\r\n**Full Changelog**: https://github.com/team-spotube/spotube/compare/v6.0.0...v6.1.0"
         },
         {
-          "version": "1.0",
-          "buildVersion": "1",
+          "version": "6.0.0",
+          "buildVersion": "6.0.0",
           "date": "2026-11-10T03:40:12Z",
           "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v6.0.0/Spotube-ios.ipa",
           "size": 45020424,
@@ -654,8 +654,8 @@
           "localizedDescription": "## Spotube V6 is here 🎉🚀\r\n\r\n### 🔥Highlights\r\n\r\n- Migration from Flutter to Compose Multiplatform, [learn why we did it](https://spotube.cc/blog/compose-multiplatform-migration/)\r\n- UI redesign, introducing [Millennium](https://github.com/team-spotube/millennium/) UI. 2000s look and feel with 2026's modernity\r\n- Jam sessions, play music with friends and family in sync. Runs on a new dedicated room server, with host-only controls and device bans to keep rooms safe\r\n- Full Android Auto integration. Browse, Library, Search all are there now, not just queue\r\n- iOS now plays audio through VLC, so every streaming format works, and keeps playing in the background\r\n- Migration from hetu_script to Kotlin for plugin development. Powered by [Zipline by Cashapp](https://github.com/cashapp/zipline/)\r\n- More extensibility, plugin support for Lyrics provider and Scrobbling providers\r\n- Redesigned plugin manager. Plugin login pages can only reach cookies and scripts of the domains they declare\r\n- Native Android APK, with reduced apk size, performance improvements and more native android integrations.\r\n- Relicensed from BSD-4-Clause to AGPL-3.0-or-later for a more Open Source friendly licensing. And for preventing distribution of closed source and maliciously modified Spotube.\r\n\r\n### 💫 Features\r\n\r\n- Migration to Compose Multiplatform\r\n- Add ChipTab component and refactor SearchScreen to use it\r\n- Add AutocompleteTextField component and integrate it into SearchScreen\r\n- Enhance AutocompleteTextField with focus management and dropdown behavior\r\n- Enhance AppSidebar with improved button interactions and visual feedback\r\n- Implement endless playback recommendations in DeviceAudioPlayerQueue\r\n- Add GhostIconButton component and enhance button interactions in TrackList\r\n- Replace IconButton with GhostIconButton in AppExpandedPlayer and AppLargePlayer for improved visual consistency\r\n- Replace IconButton with GhostIconButton in PlayerQueueContent and PlayableCard for visual consistency\r\n- Enhance UI components with LocalBaseUITheme for consistent styling and improved interactions\r\n- Enhance button styles and interactions in Buttons and Theme components for improved UI consistency\r\n- Simplify highlight implementation in UI components for improved readability and maintainability\r\n- Add genre selection and tabs to HomeScreen for improved content navigation\r\n- Implement artist overview screen with loading, error handling, and pagination for albums, related artists, and featured playlists\r\n- Add genre and featured browsing capabilities to MediaBrowseHelper\r\n- Implement playlist creation and editing functionality with UI components\r\n- Add 'Add to Playlist' functionality with UI components and dialogs\r\n- Add Toggle component and update UI to use it in place of Switch\r\n- Implement settings section cards for updates, desktop, language, caching, and plugins\r\n- Update icons in settings sections to use Iconsax library for improved UI consistency\r\n- Replace FeatherIcons with Iconsax "
         },
         {
-          "version": "1.0",
-          "buildVersion": "1",
+          "version": "6.0.0-beta.0",
+          "buildVersion": "6.0.0-beta.0",
           "date": "2026-10-30T12:01:45Z",
           "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v6.0.0-beta.0/Spotube-ios.ipa",
           "size": 45020187,
@@ -665,7 +665,7 @@
         },
         {
           "version": "5.1.2",
-          "buildVersion": "45",
+          "buildVersion": "5.1.2",
           "date": "2026-06-05T05:10:18Z",
           "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v5.1.2/Spotube-iOS.ipa",
           "size": 34853093,
@@ -675,7 +675,7 @@
         },
         {
           "version": "5.1.1",
-          "buildVersion": "44",
+          "buildVersion": "5.1.1",
           "date": "2026-02-24T13:15:09Z",
           "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v5.1.1/Spotube-iOS.ipa",
           "size": 34926819,
@@ -685,7 +685,7 @@
         },
         {
           "version": "5.1.0",
-          "buildVersion": "43",
+          "buildVersion": "5.1.0",
           "date": "2025-11-14T11:10:30Z",
           "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v5.1.0/Spotube-iOS.ipa",
           "size": 34982347,
@@ -695,7 +695,7 @@
         },
         {
           "version": "5.0.0",
-          "buildVersion": "42",
+          "buildVersion": "5.0.0",
           "date": "2025-09-11T18:12:45Z",
           "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v5.0.0/Spotube-iOS.ipa",
           "size": 34486552,
@@ -705,7 +705,7 @@
         },
         {
           "version": "4.0.2",
-          "buildVersion": "41",
+          "buildVersion": "4.0.2",
           "date": "2025-03-16T18:24:11Z",
           "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v4.0.2/Spotube-iOS.ipa",
           "size": 38528926,

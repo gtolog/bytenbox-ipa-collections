@@ -1,0 +1,63 @@
+{
+  "name": "BytenBox",
+  "identifier": "com.github.gtolog.bytenbox.ipa.collections",
+  "subtitle": "BytenBox for BariStore",
+  "description": "GestaltX and Facet official releases for BariStore.",
+  "website": "https://github.com/gtolog/bytenbox-ipa-collections",
+  "tintColor": "5856D6",
+  "featuredApps": [
+    "com.huami.gestultx",
+    "com.huami.facet"
+  ],
+  "apps": [
+    {
+      "name": "GestaltX",
+      "bundleIdentifier": "com.huami.gestultx",
+      "developerName": "huamidev",
+      "subtitle": "MobileGestalt 编辑工具",
+      "localizedDescription": "GestaltX 是一款 MobileGestalt 编辑工具，支持设备信息及系统相关配置的个性化修改。",
+      "category": "utilities",
+      "tintColor": "5856D6",
+      "versions": [
+        {
+          "version": "1.2.4",
+          "date": "2026-12-22T17:32:00Z",
+          "localizedDescription": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.2.4/CHANGELOG_ZH-CN.md)\n\nBuild `12230121`.\n\n### Fixed\n\n- Fixed MobileGestalt token acquisition failing on iOS 27.3.1 after the App Group container path switches to another UUID.\n- Improved LiveContainer handling: safely supports an additional empty App Group on iOS 27.3+ while active and protected containers remain blocked.\n- Removed the ineffective legacy fallback after iOS 27.3+ race failures.\n",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.2.4/GestaltX_1.2.4.ipa",
+          "size": 7142403,
+          "sha256": "2caf0bba9ecd9a8ae87b4b58f1f985398efcf00108b3e419da47bf7068d5128a"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "iconURL": "https://raw.githubusercontent.com/gtolog/bytenbox-ipa-collections/main/icons/GestaltX.png"
+    },
+    {
+      "name": "Facet",
+      "bundleIdentifier": "com.huami.facet",
+      "developerName": "huamidev",
+      "subtitle": "iOS 系统个性化工具",
+      "localizedDescription": "Facet 是一款 iOS 系统个性化工具，提供多种系统外观和界面定制功能。",
+      "category": "utilities",
+      "tintColor": "007AFF",
+      "versions": [
+        {
+          "version": "0.4.5",
+          "date": "2026-12-29T18:09:42Z",
+          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.5/CHANGELOG_ZH-CN.md)\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Added\n\n- Lock Screen clock font: import any font to restyle the Lock Screen clock digits, with adjustable size and spacing and a live preview.\n\n",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.5/Facet_0.4.5.ipa",
+          "size": 4176267,
+          "sha256": "b52af33f8980b2138bc0c3aee902b8ee2f71934b77ed73f63bcc8fd2e861d2e0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "iconURL": "https://raw.githubusercontent.com/gtolog/bytenbox-ipa-collections/main/icons/Facet.png"
+    }
+  ],
+  "news": []
+}

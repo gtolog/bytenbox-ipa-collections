@@ -91,7 +91,7 @@ APPS = [
         "repo": "adnan120hz/WorkTweaks",
         "category": "utilities",
         "subtitle": "MobileGestalt 系统功能增强",
-        "asset_pattern": r"(?i)^WorkTweaks.*(?:\.ipa|\.zip)$",
+        "asset_pattern": r"(?i)^WorkTweaks.*\.ipa$",
     },
     {
         "name": "Spotube",

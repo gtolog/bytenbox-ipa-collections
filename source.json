@@ -128,6 +128,16 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.4.6",
+          "buildVersion": "7",
+          "date": "2026-12-30T15:48:10Z",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.6/Facet_0.4.6.ipa",
+          "size": 4238354,
+          "minOSVersion": "16.0",
+          "sha256": "bb1f15d12b57d6da326847e17ba10e2d650beeaa438c3cdafaa648110d327afe",
+          "localizedDescription": "Supports iOS/iPadOS 27.0–27.2.1.\n\nThis update brings full, professional font editing and selection: import one font and have Facet apply it across English, Chinese, Japanese and Korean automatically, plus battery-number font support and Lock Screen clock improvements.\n\n### Added\n\n- System font, one tap: import a single font and apply it everywhere it has glyphs for — English, Chinese, Japanese, Korean, the Lock Screen clock and the battery numbers — in one go. Characters the font doesn't include keep the current system font.\n- System font: Japanese, Korean and Battery / Status Bar are now targets, and the right font is chosen automatically per language. You can still pick one target to replace just that file.\n- Built-in font editor: adjust character size (how large the glyphs are within their spacing) and line spacing for the font you apply.\n- Home Screen: set app icon size and adjust horizontal and vertical spacing, with values that don't fit limited automatically.\n- Home Screen: option to remove the Dock background.\n- Home Screen & Dock changes are remembered and re-applied automatically after the Home Screen refreshes or the device restarts.\n\n### Changed\n\n- Reorganized the Home Screen & Dock page: each tweak is a single switch with its settings shown inline.\n- Facet keeps working when you switch to another app and come back, instead of starting over.\n- Completed the English localization.\n\n### Fixed\n\n- Fixed Home Screen icons bunching up, overlapping or misaligning after changing the number of columns or rows.\n- Fixed changing the Dock column count disturbing the Home Screen icon layout.\n- Fixed Chinese full-width punctuation leaving an extra empty space after applying a font.\n- Fixed symbols the font actually contains (math signs, enclosed numbers, misc marks, Greek, …) showing blank after applying a Chinese/Korean font — the replacement now carries the font's full coverage.\n- Fixed brackets/parentheses overlapping into the next character.\n- Lock Screen clock font: fixed digits built from shared shapes rendering wrong, and kept tall digits within the clock's height.\n"
+        },
+        {
           "version": "0.4.5",
           "date": "2026-12-29T18:09:42Z",
           "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.5/CHANGELOG_ZH-CN.md)\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Added\n\n- Lock Screen clock font: import any font to restyle the Lock Screen clock digits, with adjustable size and spacing and a live preview.\n\n",
@@ -214,16 +224,6 @@
           "minOSVersion": "16.0",
           "sha256": "f6abc9b64a8e41369ed8594cc058d26c6ade65da47f6d14949c0b856e48dd16f",
           "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.2.4/CHANGELOG_ZH-CN.md)\n\n### Added\n\n- **Built-in Activation Helper (Generate & Copy Sandbox Token)**: Facet can now grant and issue transferable read-write sandbox-extension tokens (`Containers/Data/Application`, `Media`, `Library`) directly from **About → Sandbox Token (blobswap)** and copy them to the clipboard, so other Bundle IDs (another Facet build or other hotd0g tools) can paste and run without an explicit App ID match.\n\n### Improved\n\n- Clearer XPC / Bundle ID mismatch error message guiding users to match the Bundle ID to the signing certificate's App ID or sign via SideStore / AltStore / LiveContainer / a wildcard certificate.\n- Fixed `isUnsandboxed` detection so importing a `/private/var/mobile/Media` sandbox token can no longer falsely classify a sandboxed build as TrollStore unsandboxed.\n\n"
-        },
-        {
-          "version": "0.2.3",
-          "buildVersion": "1",
-          "date": "2026-12-14T12:46:40Z",
-          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.3/Facet_0.2.3.ipa",
-          "size": 1597951,
-          "minOSVersion": "16.0",
-          "sha256": "95b297463ec022dcf064fcc37fe1a230ffc49f8d82deb02b492b0bfd9aa6cebe",
-          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.2.3/CHANGELOG_ZH-CN.md)\n\n### Added\n\n- **iPhone Duo & iPad adaptive display support**: supports full-screen resizing on unfolded inner displays and all orientations without triggering the unadapted compatibility prompt.\n- **Expanded Camera switches** (automatically filtered by device model and iOS version):\n  - Always-on top indicators: live physical lens aperture, manual focus position, and Dual Capture front PIP indicator.\n  - Practical switches: single shot on self-timer (disables 10-photo burst), preserve all Camera settings, night starburst mitigation, C2PA provenance capture, orientation guide overlay, mute video recording audio, and alternate Camera UI layout.\n  - Advanced overrides: Personal Photographer mode (iOS 27+), plus Smart Framing, Cinematic audio mixing, TrueVideo, and Ultra Wide/Telephoto Night mode on older models.\n- **Four new System Tweaks groups** (all with in-place backups and one-tap restore):\n  - **Display**: high refresh rate and Variable Refresh Rate (VRR) on external USB-C displays.\n  - **Safari**: unlimited tabs (removes the 500-tab limit) and built-in automatic dark mode for web pages (iOS 27+).\n  - **Clipboard**: disable Universal Clipboard while keeping Handoff, announce all silent background pastes, and play a sound on paste.\n  - **Accessibility**: hide the Back Tap confirmation banner, enhanced percussion/vocals in Music Haptics, and AssistiveTouch bubble mode.\n\n### Fixed\n\n- Fixed Call Tones silencing failing on iOS 27 devices where `StopDisclosure.caf` is absent or replaced by a directory.\n- Fixed preference backup permission errors when saving System Tweaks or Camera switches on some systems.\n- Fixed \"Dual front & rear video\" resetting after a force restart.\n\n"
         }
       ]
     },

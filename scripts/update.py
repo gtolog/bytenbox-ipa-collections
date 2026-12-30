@@ -14,7 +14,6 @@ import zipfile
 
 from pathlib import Path
 
-
 # ============================================================
 # 基础配置
 # ============================================================
@@ -41,7 +40,6 @@ RAW_BASE = (
     f"https://raw.githubusercontent.com/"
     f"{SOURCE_REPO}/{SOURCE_BRANCH}"
 )
-
 
 # ============================================================
 # 应用列表
@@ -79,32 +77,14 @@ APPS = [
         "asset_pattern": r"(?i)^WQFiles.*\.ipa$",
     },
     {
-        "name": "Regitela",
-        "repo": "ichitaso/Regitela",
+        "name": "AirBeep",
+        "repo": "LinkPass888/AirBeep",
         "category": "utilities",
-        "subtitle": "iOS 文件浏览与系统工具箱",
-        "asset_pattern": r"(?i)^Regitela.*\.ipa$",
-    },
-    {
-        "name": "WorkTweaks",
-        "repo": "adnan120hz/WorkTweaks",
-        "category": "utilities",
-        "subtitle": "MobileGestalt 系统功能增强",
-        "asset_pattern": r"(?i)^WorkTweaks.*\.ipa$",
-    },
-    {
-        "name": "Spotube",
-        "repo": "team-spotube/spotube",
-        "category": "music",
-        "subtitle": "开源跨平台音乐播放器",
-        "asset_pattern": r"(?i)^Spotube.*iOS.*\.ipa$",
-
-        # 使用 Release Tag 作为版本号
-        # 避免 IPA 内版本始终为 1.0 / 1
+        "subtitle": "iOS 录音提示音管理工具",
+        "asset_pattern": r"(?i)^airbeep.*unsigned.*\.ipa$",
         "version_from_tag": True,
     },
 ]
-
 
 # ============================================================
 # 网络请求
@@ -179,8 +159,7 @@ def normalize_tag(tag):
     将 GitHub Release Tag 转换为版本号。
 
     v6.3.0 -> 6.3.0
-    v6.2.0 -> 6.2.0
-    v6.1.0 -> 6.1.0
+    v3.0.8 -> 3.0.8
     """
 
     tag = str(tag).strip()
@@ -217,7 +196,8 @@ def apply_tag_version(info, app, release):
 
 def fix_cached_version(old_version, app, release):
     """
-    修复已缓存的 Spotube 版本号。
+    修复已缓存应用的版本号。
+    支持使用 Release Tag 作为版本号。
     无须重新下载 IPA。
     """
 
@@ -683,7 +663,7 @@ def update_app(app, old_app=None):
                 name
             )
 
-            # Spotube 使用 Release Tag
+            # 指定应用使用 Release Tag 作为版本号
             info = apply_tag_version(
                 info,
                 app,
@@ -866,6 +846,7 @@ def main():
             if old_app:
 
                 print("  保留旧版本")
+
                 new_apps.append(old_app)
 
     if not new_apps:

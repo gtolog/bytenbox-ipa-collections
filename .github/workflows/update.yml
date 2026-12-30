@@ -61,10 +61,6 @@ jobs:
           if [ -d icons ]; then
             git add icons/
           fi
-          
-          if [ -d ipas ]; then
-            git add ipas/
-          fi
 
           if git diff --cached --quiet; then
             echo "No changes detected."

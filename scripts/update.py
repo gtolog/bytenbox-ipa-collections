@@ -99,6 +99,10 @@ APPS = [
         "category": "music",
         "subtitle": "开源跨平台音乐播放器",
         "asset_pattern": r"(?i)^Spotube.*iOS.*\.ipa$",
+
+        # 使用 GitHub Release Tag 作为版本号
+        # 避免 IPA 内版本号始终为 1.0 / 1
+        "version_from_tag": True,
     },
 ]
 
@@ -122,7 +126,10 @@ def request_bytes(url, github_api=False):
 
     for attempt in range(MAX_RETRIES):
         try:
-            req = urllib.request.Request(url, headers=headers)
+            req = urllib.request.Request(
+                url,
+                headers=headers
+            )
 
             with urllib.request.urlopen(
                 req,
@@ -135,6 +142,7 @@ def request_bytes(url, github_api=False):
             TimeoutError,
             OSError
         ) as exc:
+
             print(
                 f"  Request failed "
                 f"({attempt + 1}/{MAX_RETRIES}): {exc}"
@@ -151,7 +159,74 @@ def github_api(path):
         f"https://api.github.com/{path}",
         github_api=True
     )
+
     return json.loads(data)
+
+
+# ============================================================
+# Release Tag 版本号处理
+# ============================================================
+
+def normalize_tag(tag):
+    """
+    将 GitHub Release Tag 转换为版本号。
+
+    v6.3.0 -> 6.3.0
+    v6.2.0 -> 6.2.0
+    v6.1.0 -> 6.1.0
+    """
+
+    tag = str(tag).strip()
+
+    return re.sub(
+        r"^[vV](?=\d)",
+        "",
+        tag
+    )
+
+
+def apply_tag_version(info, app, release):
+    """
+    对指定应用使用 Release Tag 作为版本号。
+    """
+
+    if not app.get("version_from_tag", False):
+        return info
+
+    version = normalize_tag(release["tag_name"])
+
+    info["version"] = version
+    info["buildVersion"] = version
+
+    print(
+        f"  Version from tag: "
+        f"{version} (build {version})"
+    )
+
+    return info
+
+
+def fix_cached_version(old_version, app, release):
+    """
+    修复 source.json 中已经缓存的历史版本。
+
+    即使不重新下载 IPA，也能更新 Spotube 的版本号。
+    """
+
+    version = old_version.copy()
+
+    if app.get("version_from_tag", False):
+        tag_version = normalize_tag(release["tag_name"])
+
+        version["version"] = tag_version
+        version["buildVersion"] = tag_version
+
+        print(
+            f"  Cached version corrected: "
+            f"{tag_version}"
+        )
+
+    return version
 
 
 # ============================================================
@@ -159,6 +234,7 @@ def github_api(path):
 # ============================================================
 
 def clean_readme(content):
+
     # 移除 HTML 注释
     content = re.sub(
         r"<!--.*?-->",
@@ -183,7 +259,11 @@ def clean_readme(content):
     )
 
     # 移除 HTML 图片及标签
-    content = re.sub(r"<[^>]+>", "", content)
+    content = re.sub(
+        r"<[^>]+>",
+        "",
+        content
+    )
 
     # Markdown 链接保留文字
     content = re.sub(
@@ -229,6 +309,7 @@ def clean_readme(content):
 
 
 def get_readme(repo, chinese=False):
+
     if chinese:
         names = [
             "README_ZH-CN.md",
@@ -268,8 +349,8 @@ def get_readme(repo, chinese=False):
 # ============================================================
 
 def select_asset(release, app):
-    assets = release.get("assets", [])
 
+    assets = release.get("assets", [])
     pattern = app.get("asset_pattern")
 
     if pattern:
@@ -286,6 +367,7 @@ def select_asset(release, app):
                     x["name"].lower()
                 )
             )
+
             return matches[0]
 
     # 通用 IPA 匹配
@@ -310,11 +392,14 @@ def select_asset(release, app):
 
 
 def extract_ipa(data, filename):
+
     if filename.lower().endswith(".ipa"):
         return data
 
     if filename.lower().endswith(".zip"):
+
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
+
             candidates = [
                 name for name in archive.namelist()
                 if name.lower().endswith(".ipa")
@@ -333,6 +418,7 @@ def extract_ipa(data, filename):
             )
 
             print(f"  Extract IPA: {candidates[0]}")
+
             return archive.read(candidates[0])
 
     raise ValueError("不支持的资源格式")
@@ -343,7 +429,9 @@ def extract_ipa(data, filename):
 # ============================================================
 
 def get_ipa_info(data, app_name):
+
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
+
         files = archive.namelist()
 
         plist_files = [
@@ -362,16 +450,34 @@ def get_ipa_info(data, app_name):
 
         app_dir = plist_path.rsplit("/", 1)[0]
 
-        bundle_id = info.get("CFBundleIdentifier", "")
-        version = str(
-            info.get("CFBundleShortVersionString", "1.0")
+        bundle_id = info.get(
+            "CFBundleIdentifier",
+            ""
         )
-        build = str(info.get("CFBundleVersion", "1"))
-        min_os = info.get("MinimumOSVersion", "15.0")
+
+        version = str(
+            info.get(
+                "CFBundleShortVersionString",
+                "1.0"
+            )
+        )
+
+        build = str(
+            info.get(
+                "CFBundleVersion",
+                "1"
+            )
+        )
+
+        min_os = info.get(
+            "MinimumOSVersion",
+            "15.0"
+        )
 
         icon_candidates = []
 
         for name in files:
+
             if not name.startswith(app_dir + "/"):
                 continue
 
@@ -402,7 +508,9 @@ def get_ipa_info(data, app_name):
         icon_file = None
 
         if icon_candidates:
+
             icon_file = ICON_DIR / f"{app_name}.png"
+
             icon_file.write_bytes(
                 archive.read(icon_candidates[0])
             )
@@ -421,11 +529,16 @@ def get_ipa_info(data, app_name):
 # ============================================================
 
 def load_old_source():
+
     if SOURCE_FILE.exists():
+
         try:
             return json.loads(
-                SOURCE_FILE.read_text(encoding="utf-8")
+                SOURCE_FILE.read_text(
+                    encoding="utf-8"
+                )
             )
+
         except Exception as exc:
             print(f"读取旧 source.json 失败: {exc}")
 
@@ -437,6 +550,7 @@ def load_old_source():
 # ============================================================
 
 def update_app(app, old_app=None):
+
     name = app["name"]
     repo = app["repo"]
 
@@ -473,6 +587,7 @@ def update_app(app, old_app=None):
     latest_info = None
 
     for release in releases:
+
         if len(versions) >= MAX_VERSIONS:
             break
 
@@ -489,25 +604,50 @@ def update_app(app, old_app=None):
 
         # 已存在的版本直接复用
         if download_url in old_by_url:
+
             old_version = old_by_url[download_url]
 
             # ZIP 需要重新处理，避免将 ZIP 当成 IPA
             if not filename.lower().endswith(".zip"):
+
+                # 修复 Spotube 已缓存的版本号
+                old_version = fix_cached_version(
+                    old_version,
+                    app,
+                    release
+                )
+
                 versions.append(old_version)
                 continue
 
         try:
-            data = request_bytes(download_url)
-            ipa_data = extract_ipa(data, filename)
 
-            info = get_ipa_info(ipa_data, name)
+            data = request_bytes(download_url)
+
+            ipa_data = extract_ipa(
+                data,
+                filename
+            )
+
+            info = get_ipa_info(
+                ipa_data,
+                name
+            )
+
+            # Spotube 等指定应用使用 Release Tag 版本号
+            info = apply_tag_version(
+                info,
+                app,
+                release
+            )
 
             if not latest_info:
                 latest_info = info
 
-            # ZIP 资源必须发布解压后的 IPA，
-            # AltStore 不支持直接安装 ZIP。
+            # ZIP 资源必须发布解压后的 IPA
+            # AltStore 不支持直接安装 ZIP
             if filename.lower().endswith(".zip"):
+
                 ipa_path = (
                     Path("ipas")
                     / name
@@ -544,6 +684,11 @@ def update_app(app, old_app=None):
 
             versions.append(version)
 
+            print(
+                f"  Version: {version['version']} "
+                f"(build {version['buildVersion']})"
+            )
+
         except Exception as exc:
             print(f"  Release failed: {exc}")
             continue
@@ -553,9 +698,13 @@ def update_app(app, old_app=None):
 
     # 从已有应用恢复元数据
     if not latest_info and old_app:
+
         bundle_id = old_app["bundleIdentifier"]
+
     elif latest_info:
+
         bundle_id = latest_info["bundleIdentifier"]
+
     else:
         raise ValueError("无法获取 Bundle ID")
 
@@ -575,10 +724,15 @@ def update_app(app, old_app=None):
     icon_path = ICON_DIR / f"{name}.png"
 
     if icon_path.exists():
+
         icon_url = f"{RAW_BASE}/icons/{name}.png"
+
     elif old_app:
+
         icon_url = old_app.get("iconURL", "")
+
     else:
+
         icon_url = ""
 
     result = {
@@ -605,6 +759,7 @@ def update_app(app, old_app=None):
 # ============================================================
 
 def main():
+
     old_source = load_old_source()
 
     old_apps = {
@@ -615,15 +770,25 @@ def main():
     new_apps = []
 
     for app in APPS:
-        old_app = old_apps.get(app["name"].lower())
+
+        old_app = old_apps.get(
+            app["name"].lower()
+        )
 
         try:
-            updated = update_app(app, old_app)
+
+            updated = update_app(
+                app,
+                old_app
+            )
+
             new_apps.append(updated)
 
         except Exception as exc:
+
             print(
-                f"ERROR: {app['name']} update failed: {exc}"
+                f"ERROR: {app['name']} "
+                f"update failed: {exc}"
             )
 
             if old_app:
@@ -631,7 +796,9 @@ def main():
                 new_apps.append(old_app)
 
     if not new_apps:
-        raise RuntimeError("所有应用更新失败，保留原 source.json")
+        raise RuntimeError(
+            "所有应用更新失败，保留原 source.json"
+        )
 
     source = {
         "name": "BytenBox Collections",

@@ -1,24 +1,21 @@
 {
-  "name": "BytenBox",
+  "name": "BytenBox Collections",
   "identifier": "com.github.gtolog.bytenbox.ipa.collections",
-  "subtitle": "BytenBox for BariStore",
-  "description": "Personal IPA collections for BariStore.",
+  "subtitle": "BytenBox IPA Collections",
+  "description": "精选实用 IPA 应用集合，支持自动更新与历史版本下载。",
   "website": "https://github.com/gtolog/bytenbox-ipa-collections",
-  "tintColor": "5856D6",
-  "featuredApps": [
-    "com.huami.gestultx",
-    "com.huami.facet",
-    "com.anonymous.musicfree"
-  ],
+  "iconURL": "",
+  "tintColor": "#007AFF",
   "apps": [
     {
       "name": "GestaltX",
       "bundleIdentifier": "com.huami.gestultx",
-      "developerName": "huamidev",
-      "subtitle": "适用于 iPhone 和 iPad 的 MobileGestalt 编辑工具，由 huamidev 开发。",
-      "localizedDescription": "适用于 iPhone 和 iPad 的 MobileGestalt 编辑工具，由 huamidev 开发。",
+      "developerName": "huami1314",
+      "subtitle": "MobileGestalt 系统功能增强工具",
+      "localizedDescription": "English · 简体中文 · 日本語 · 한국어 适用于 iPhone 和 iPad 的 MobileGestalt 编辑工具，由 huamidev 开发。 通常只需修改地区代码即可尝试启用 AI，无需更改销售地区。“地区代码”选择“美国”时仅将 RegionCode 设为 LL，保留销售地区后缀，也可选择中国大陆、香港、台湾、日本或英国。销售地区与地区代码可以一起应用：后缀按销售地区设置，代码按地区代码设置。\n\n[](#compatibility) English · 简体中文 · 日本語 · 한국어 · Türkçe A MobileGestalt editor for iPhone and iPad. Developed by huamidev.",
+      "iconURL": "https://raw.githubusercontent.com/gtolog/bytenbox-ipa-collections/main/icons/GestaltX.png",
+      "tintColor": "#007AFF",
       "category": "utilities",
-      "tintColor": "5856D6",
       "versions": [
         {
           "version": "1.2.4",
@@ -27,22 +24,108 @@
           "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.2.4/GestaltX_1.2.4.ipa",
           "size": 7142403,
           "sha256": "2caf0bba9ecd9a8ae87b4b58f1f985398efcf00108b3e419da47bf7068d5128a"
+        },
+        {
+          "version": "1.2.3",
+          "buildVersion": "12230022",
+          "date": "2026-12-22T16:22:43Z",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.2.3/GestaltX_1.2.3.ipa",
+          "size": 7141221,
+          "minOSVersion": "26.0",
+          "sha256": "c1d6d1563a48dd2fee6faa532e003b36fafa27d03242c3053cf52ece37baddad",
+          "localizedDescription": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.2.3/CHANGELOG_ZH-CN.md)\n\nBuild `12230022`.\n\n### Fixed\n\n- Fixed several LiveContainer issues.\n"
+        },
+        {
+          "version": "1.2.4",
+          "buildVersion": "12230121",
+          "date": "2026-12-22T15:48:17Z",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.2.0/GestaltX_1.2.4.ipa",
+          "size": 7142403,
+          "minOSVersion": "26.0",
+          "sha256": "2caf0bba9ecd9a8ae87b4b58f1f985398efcf00108b3e419da47bf7068d5128a",
+          "localizedDescription": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.2.0/CHANGELOG_ZH-CN.md)\n\nBuild `12222100`.\n\n### Added\n\n- Device support extended to iOS 26.0 – 27.4 beta.\n- Sandbox Token (blobswap) support: import external tokens, or use the activation helper to grant and copy transferable tokens for other Bundle IDs.\n\n### Changed\n\n- MobileGestalt token route rebuilt on top of splork (a fork of hotd0g),\n  using an ordinary signed App Group — no private entitlements required.\n"
+        },
+        {
+          "version": "1.1.1",
+          "buildVersion": "11140102",
+          "date": "2026-11-13T16:46:05Z",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.1.1/GestaltX_1.1.1.ipa",
+          "size": 6774794,
+          "minOSVersion": "26.0",
+          "sha256": "0621b070cafacb2f1f83fad459697d02263e513b04d77b462da333c5b0a4e708",
+          "localizedDescription": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/main/CHANGELOG_ZH-CN.md)\n\nBuild `11140102`.\n\n### Added\n\n- App Audio Library: replace notification sounds with custom audio. Apps not shown in the list can use the capture guide to obtain their notification-sound paths.\n- Pairing & Device Connection: used to obtain required paths.\n\n### Changed\n\n- Case-insensitive cache UUID comparison (#131)\n- Reject trailing text in date fields (#132)\n- Share-inbox fallback (#133)\n- Validate backup metadata filenames (#134)\n- Reduce cache descriptor string-scan allocations (#135)\n- Reuse one preview snapshot for field search (#136)\n- Preserve field edits over layout presets (#137)\n- Preserve existing plist keys when editing fields (#138)\n- Reduce allocations in exact plist comparisons (#139)\n- Traverse document differences once (#140)\n- Fix Face ID failing after enabling Apple Intelligence (#128)\n- Add missing localization for #128 (#146)\n- Pairing paths are migrated when a reinstall moves the app data container.\n\n### Fixed\n\n- Fix pairing failure in side-loaded release builds.\n- Add the missing Face ID recovery localization strings.\n- Fix audio file selection in side-loaded builds.\n- Refresh captured sounds immediately and cache the app audio list.\n- Show LocalDevVPN guidance and stop capture when the tunnel does not connect.\n"
+        },
+        {
+          "version": "1.0.7",
+          "buildVersion": "11130112",
+          "date": "2026-11-12T17:14:29Z",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.0.7/GestaltX_1.0.7.ipa",
+          "size": 3563948,
+          "minOSVersion": "26.0",
+          "sha256": "226f1a6ceb5267d6dcadbb5af228c1496bb4fd45c229857b9b2e19ca12ae5f72",
+          "localizedDescription": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.0.7/CHANGELOG_ZH-CN.md)\r\n\r\nBuild `11130112`.\r\n\r\n### Fixed\r\n\r\n- Fix container discovery on iOS 27.3 so wallpaper and App Launch Images can locate their containers again.\r\n\r\n"
+        },
+        {
+          "version": "1.0.5",
+          "buildVersion": "11111140",
+          "date": "2026-11-11T03:45:16Z",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.0.5/GestaltX_1.0.5.ipa",
+          "size": 2942882,
+          "minOSVersion": "26.0",
+          "sha256": "d2bd9f80cd4c1b6c1504a9b8fc32783440e4fd4c997e98890c341f28014a1bfe",
+          "localizedDescription": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/144c0c44a762db616089faddfbc0581929ae1a0a/CHANGELOG_ZH-CN.md#105---2026-11-11)\n\nBuild `11111140`.\n\n### Added\n\n- Spanish localization, bringing the app to nine supported locales ([#97](https://github.com/huamidev/GestaltX/pull/97)).\n- iPhone Air model presets ([#92](https://github.com/huamidev/GestaltX/pull/92)) and a Japanese README ([#83](https://github.com/huamidev/GestaltX/pull/83)).\n\n### Changed\n\n- About now lists the supported OS as iOS / iPadOS 27.x. Installation remains\n  available on 26.x, where on-device MobileGestalt access is marked unsupported.\n- Updated Korean translations ([#84](https://github.com/huamidev/GestaltX/pull/84)) and corrected mixed-language text in\n  Traditional Chinese and other locales ([#61](https://github.com/huamidev/GestaltX/pull/61)).\n- Renamed the Chinese Photos Clean Up preset to “照片消除”.\n- Corrected the Internal Build label and added confirmation before enabling\n  this system-wide flag ([#60](https://github.com/huamidev/GestaltX/pull/60)).\n\n### Fixed\n\n- Device access preserves existing App Group cache contents ([#55](https://github.com/huamidev/GestaltX/pull/55)).\n- Reverting Dynamic Island restores its layout together with its capability\n  flag, without discarding unrelated staged artwork changes ([#58](https://github.com/huamidev/GestaltX/pull/58)).\n- Original-value recovery now checks the cache generation and layout, keeps\n  unavailable originals distinct from missing fields, and avoids repeatedly\n  reading old backup history ([#65](https://github.com/huamidev/GestaltX/pull/65), [#66](https://github.com/huamidev/GestaltX/pull/66)).\n- Restoring an unchanged backup skips unnecessary device writes ([#69](https://github.com/huamidev/GestaltX/pull/69)).\n  Failed backup deletions remain retryable ([#70](https://github.com/huamidev/GestaltX/pull/70)), and local backup\n  replacement clears inherited device-ownership status ([#64](https://github.com/huamidev/GestaltX/pull/64)).\n- Exports of verified device backups carry device-bound proof ([#59](https://github.com/huamidev/GestaltX/pull/59)).\n  Temporary export files are removed after sharing or cancellation ([#62](https://github.com/huamidev/GestaltX/pull/62)).\n- Direct file imports are captured before confirmation is deferred ([#63](https://github.com/huamidev/GestaltX/pull/63)),\n  and coordinated reads run off the main thread ([#75](https://github.com/huamidev/GestaltX/pull/75)). Temporary provider\n  failures ([#74](https://github.com/huamidev/GestaltX/pull/74)) or one inaccessible App Group ([#71](https://github.com/huamidev/GestaltX/pull/71)) no longer block\n  other queued imports.\n- Shared import handling checks container boundaries, rejects symlink paths,\n  bounds filename metadata, and cleans abandoned files without interrupting\n  active writers ([#72](https://github.com/huamidev/GestaltX/pull/72), [#73](https://github.com/huamidev/GestaltX/pull/73), [#76](https://github.com/huamidev/GestaltX/pull/76))"
+        },
+        {
+          "version": "1.0.4",
+          "buildVersion": "11101436",
+          "date": "2026-11-10T07:27:47Z",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.0.4/GestaltX_1.0.4.ipa",
+          "size": 2865180,
+          "minOSVersion": "26.0",
+          "sha256": "d7b6e4aebf77ea42deab365af1cc206f7f84250307111ddb098242704bcb06b6",
+          "localizedDescription": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.0.4/CHANGELOG_ZH-CN.md)\n\nBuild `11101436`.\n\n### Added\n\n- WAPI preset under **Device → Presets**: disable the WAPI regulatory flag or\n  restore the recorded original value. The cached Boolean is resolved from the\n  device's own MobileGestalt image instead of a hard-coded slot (#30).\n- Per-device originals for the WAPI flag. The value survives edits, app\n  restarts, journal migration, and is restored together with the other cached\n  options (#30).\n- New display presets: high-luminance Always-On Display, AOD flipbook and its\n  entry count, HDR photo display, wallpaper parallax control, and experimental\n  PWM and DisplayPort capability flags.\n- New device presets: Collision SOS, Audio Mix, and Spatial FaceTime audio.\n- New intelligence presets: on-device Siri, Audio Intelligence, Personal\n  Translator, Photos Clean Up, Handwriting Synthesis, and always-listening Hey\n  Siri. These remain capability flags; hardware and region still decide what\n  actually runs.\n- Korean localization, bringing the app to eight supported languages (#24).\n- CI now builds an ad-hoc signed IPA automatically and uploads it as an\n  artifact; tag and release runs also attach it to the matching release.\n\n### Changed\n\n- Additional Options and the WAPI row are shown directly in\n  **Device → Presets**. The hidden ten-tap unlock on the About version string\n  was removed.\n- Restore and open actions are disabled while the current document has staged\n  edits. Save or discard them first instead of silently losing the changes\n  (#37).\n- Version bumped to 1.0.4 (`CURRENT_PROJECT_VERSION` 11101436). README version\n  badges and the build date were updated.\n- All new user-facing strings are localized in the eight supported languages\n  (English, Simplified Chinese, Traditional Chinese for Taiwan and Hong Kong,\n  Vietnamese, Russian, Persian, and Korean) (#30, #38).\n\n### Fixed\n\n- Device access now falls back across every signed App Group instead of\n  trusting the first one. This fixes the `MobileGestalt access was denied`\n  error on builds signed with a certificate that carries multiple App Groups\n  (#47).\n- Field editing preserves exact 64-bit integers, including unsigned values\n  above `Int64.max`. Read-back comparison no longer aliases `UInt64.max` with\n  `-1` (#31).\n- Opening a field and applying it unchanged no longer re-parses its display\n  text, preserving sub-millisecond `Date` precision and nested values in\n  arrays and dictionaries (#34).\n- Malformed `ArtworkTraits` values are no longer replaced or lost when a model\n  name or Dynamic Island layout preset is applied. The UI explains that the\n  field must be fixed in MG Control first (#38).\n- Device backup restores reject a different `CacheUUID`, `CacheVersion`, or\n  `CacheData` length before any write, instead of restoring an incompatible\n  cache layout (#32).\n- Saved backups are verified against their recorded size and SHA-256 digest\n  before reuse. Legacy backups without "
+        },
+        {
+          "version": "1.0.3",
+          "buildVersion": "11100017",
+          "date": "2026-11-09T16:23:40Z",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.0.3/GestaltX_1.0.3.ipa",
+          "size": 2744822,
+          "minOSVersion": "26.0",
+          "sha256": "7fa0e4486ea6e478fa00d7415351ffeba1fc4af72b5d067e4e2aa03ed6c45f3f",
+          "localizedDescription": "GestaltX 1.0.3\r\n• 新增分享导入：在“文件”或其他 App 中分享 plist 到 GestaltX，核验后弹窗确认导入。\r\n• 加强设备归属校验，拒绝不匹配或无法核验的文件；本机导出的文件可携带设备校验凭证。\r\n• 优化 MG 控制，支持新增、修改、重命名和删除键值。\r\n• 支持恢复已核验的本机 plist，恢复前自动备份，完成后请重启设备。\r\n\r\n重签时请保留分享扩展，并为主应用和扩展配置同一个 App Group。\r\n\r\nGestaltX 1.0.3\r\n• Added share import: share a plist to GestaltX from Files or another app, then confirm the import after verification.\r\n• Strengthened device ownership checks. Mismatched or unverifiable files are rejected; exports can include a device-bound verification proof.\r\n• Improved MG Control with support for adding, editing, renaming, and deleting keys and values.\r\n• Added restoration of verified device plists, with an automatic backup before restoring. Restart your device afterward.\r\n\r\nWhen re-signing, keep the share extension and configure the same App Group for both the app and extension."
+        },
+        {
+          "version": "1.0.2",
+          "buildVersion": "11091750",
+          "date": "2026-11-09T10:06:31Z",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.0.2/GestaltX_1.0.2.ipa",
+          "size": 2489231,
+          "minOSVersion": "26.0",
+          "sha256": "4748787786d45b57ff03449669a577ab086ec8b73b96d9109d72f4f6eca13f58",
+          "localizedDescription": "GestaltX 1.0.2\r\n\r\n• 修复预设停用逻辑：原本不存在的字段会被删除，原本存在的字段恢复原值和类型，不再统一写入 0。\r\n• 首次没有备份时自动创建备份，并保留修改前的字段状态，重新打开 App 后仍可还原。\r\n• 每个预设新增“还原”按钮，支持单独还原该项，保留其他尚未应用的修改。\r\n• 新增“移除新增字段”，用于清理确认是后来添加的字段。\r\n• 调整 NeoSpring 的加载与触发时机，修正回到前台时提前关闭注销页面的问题。\r\n\r\nGestaltX 1.0.2\r\n\r\n• Fixed preset disabling: originally absent fields are removed; existing fields regain their original values and types instead of being set to 0.\r\n• Added automatic initial backups and persistent original-value records.\r\n• Added a Revert button to each preset, preserving unrelated pending changes.\r\n• Added Remove Added Fields for fields you know were added later.\r\n• Adjusted NeoSpring loading and startup timing, and fixed premature dismissal when returning to the app.\r\n\r\nSupports iOS / iPadOS 27.x. Signing requires at least one usable App Group."
+        },
+        {
+          "version": "1.0.1",
+          "buildVersion": "11091320",
+          "date": "2026-11-09T05:28:40Z",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.0.1/GestaltX_1.0.1.ipa",
+          "size": 2459454,
+          "minOSVersion": "26.0",
+          "sha256": "e4303156ab01ae23e327f014bd10ef6c1f5b81e8d10a35c15f6b907339b72546",
+          "localizedDescription": "GestaltX 1.0.1\r\n\r\n• 新增独立的“地区代码”选项，支持美国、中国大陆、香港、台湾、日本和英国。\r\n• 单独修改地区代码时，保留原有销售地区后缀。\r\n• 修复地区代码与销售地区的组合设置，现在可以同时应用。\r\n• 通常只需修改地区代码即可尝试启用 AI，无需更改销售地区。\r\n\r\n* 之前修改过销售地区的用户，可以先恢复设备原本的销售地区。例如原本为国行 CH/A，可将销售地区选回“中国大陆”并应用，再按需修改地区代码。应用后请重启设备。\r\n\r\n支持 iOS / iPadOS 27.x；iOS / iPadOS 26.x 不支持本机 MobileGestalt 访问。AI 可用性及验机结果因设备与系统而异。\r\n\r\n———\r\n\r\nGestaltX 1.0.1\r\n\r\n• Added a separate Region Code option with presets for the United States, mainland China, Hong Kong, Taiwan, Japan and the United Kingdom.\r\n• Changing Region Code alone preserves the existing sales-region suffix.\r\n• Fixed combined settings: Region Code and Sales Region can now be applied together.\r\n• Usually, changing Region Code is enough to try enabling AI; changing Sales Region is unnecessary.\r\n\r\n* If you previously changed Sales Region, restore your device’s original sales region first. For example, if your device originally had the CH/A suffix, select China (Mainland) under Sales Region and apply it, then adjust Region Code as needed. Restart your device after applying changes.\r\n\r\nSupports iOS / iPadOS 27.x. On-device MobileGestalt access is unsupported on iOS / iPadOS 26.x. AI availability and verification results vary by device and OS."
         }
-      ],
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {}
-      },
-      "iconURL": "https://raw.githubusercontent.com/gtolog/bytenbox-ipa-collections/main/icons/GestaltX.png"
+      ]
     },
     {
       "name": "Facet",
       "bundleIdentifier": "com.huami.facet",
-      "developerName": "huamidev",
-      "subtitle": "适用于 iPhone 的系统自定义工具：钱包卡面、自定义应用图标、应用红点角标、状态栏覆盖、原生相机开关、系统调整、通话…",
-      "localizedDescription": "适用于 iPhone 的系统自定义工具：钱包卡面、自定义应用图标、应用红点角标、状态栏覆盖、原生相机开关、系统调整、通话录音静音、快捷指令与控制中心小组件。支持 iOS 26.0–27.4 beta 以及巨魔（TrollStore）设备。由 huamidev 开发。",
+      "developerName": "huami1314",
+      "subtitle": "iOS 系统个性化工具",
+      "localizedDescription": "适用于 iPhone 的系统自定义工具：钱包卡面、自定义应用图标、应用红点角标、状态栏覆盖、原生相机开关、系统调整、通话录音静音、快捷指令与控制中心小组件。支持 iOS 26.0–27.4 beta 以及巨魔（TrollStore）设备。由 huamidev 开发。\n\nAn iOS customization utility for Wallet card artwork, custom app icons, app badges, status bar overrides, camera switches, system tweaks, call recording tones, Shortcuts, and Control Center widgets. Supports iOS 26.0–27.4 beta and TrollStore devices. Developed by huamidev.",
+      "iconURL": "https://raw.githubusercontent.com/gtolog/bytenbox-ipa-collections/main/icons/Facet.png",
+      "tintColor": "#007AFF",
       "category": "utilities",
-      "tintColor": "007AFF",
       "versions": [
         {
           "version": "0.4.5",
@@ -51,22 +134,108 @@
           "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.5/Facet_0.4.5.ipa",
           "size": 4176267,
           "sha256": "b52af33f8980b2138bc0c3aee902b8ee2f71934b77ed73f63bcc8fd2e861d2e0"
+        },
+        {
+          "version": "0.4.4",
+          "buildVersion": "6",
+          "date": "2026-12-29T13:35:18Z",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.4/Facet_0.4.4.ipa",
+          "size": 4107636,
+          "minOSVersion": "16.0",
+          "sha256": "bddef0a6785af752c595d9c4646443d2351c7387ed140898be46e4db6f6ff605",
+          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.4/CHANGELOG_ZH-CN.md)\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Fixed\n\n- Fixed the A18 / M5 (iPhone 16 series) devices being unsupported.\n- Fixed SpringBoard becoming laggy after using the status-bar clock seconds.\n\n### Changed\n\n- App icon changes now batch — change several apps, then refresh the Home Screen once.\n\n"
+        },
+        {
+          "version": "0.4.3",
+          "buildVersion": "5",
+          "date": "2026-12-29T10:08:10Z",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.3/Facet_0.4.3.ipa",
+          "size": 4102909,
+          "minOSVersion": "16.0",
+          "sha256": "32ff01de8140544fb4cf64225ba0cd6fd04cf27a9bbe8a3406d0a3cd4f03f53c",
+          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.3/CHANGELOG_ZH-CN.md)\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Added\n\n- **Status bar clock seconds**: when the time format includes seconds, the clock now ticks live every second instead of only updating each minute.\n- **Custom path replacement (advanced)**: in System Font, replace the font at any system path you specify with a font you pick.\n- **Auto target on import**: importing a Chinese font now auto-selects the Chinese target, so a Chinese font no longer looks \"too large\" on the English slot.\n- **Sort apps by icon color**: a new Home Organizer option that arranges apps into a color order.\n\n### Fixed\n\n- Fixed initialization, file access, and \"Apply\" failing/crashing on more device models, so applying changes now works on those devices.\n- Fixed importing fonts from files other apps provide.\n- Removed an incorrect signing/Bundle ID warning that could appear even when everything was working.\n- Various stability fixes.\n\n"
+        },
+        {
+          "version": "0.4.2",
+          "buildVersion": "4",
+          "date": "2026-12-29T09:46:02Z",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.2/Facet_0.4.2.ipa",
+          "size": 4098356,
+          "minOSVersion": "16.0",
+          "sha256": "dd2945d6644e4bc70eccd5e0e452f91cde2a7e8f128e3179ddfa4c08e2e85d38",
+          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.2/CHANGELOG_ZH-CN.md)\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Added\n\n- **Status bar clock seconds**: when the time format includes seconds, the clock now ticks live every second instead of only updating each minute.\n- **Import a font by path**: in System Font, import a `.ttf` / `.ttc` / `.otf` directly from a file path, in addition to the file picker.\n- **Sort apps by icon color**: a new Home Organizer option that arranges apps into a color order.\n\n### Fixed\n\n- Fixed initialization and \"Apply\" failures/crashes on more device models.\n- Fixed importing fonts from files other apps provide.\n- Removed an incorrect signing/Bundle ID warning that could appear even when everything was working.\n- Various stability fixes.\n\n"
+        },
+        {
+          "version": "0.4.0",
+          "buildVersion": "2",
+          "date": "2026-12-29T08:39:36Z",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.1/Facet_0.4.1.ipa",
+          "size": 3954234,
+          "minOSVersion": "16.0",
+          "sha256": "d48a57cf29ccb179f183fd1e6c8098b9bb0b36c99ea80aa06f7a1bb37c55a35e",
+          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.1/CHANGELOG_ZH-CN.md)\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Fixed\n\n- Fixed known issues.\n\n"
+        },
+        {
+          "version": "0.4.0",
+          "buildVersion": "2",
+          "date": "2026-12-29T05:34:22Z",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.0/Facet_0.4.0.ipa",
+          "size": 3953348,
+          "minOSVersion": "16.0",
+          "sha256": "66be9f6089d81142a23d8bd0b673756c37028f5e33d74e498b1f937f1589aa99",
+          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.0/CHANGELOG_ZH-CN.md)\n\n## [0.4.0] - 2026-12-29\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Added\n\n- **Real App Icon** (Tools → Real App Icon): replace an app's actual Home Screen icon, with separate **light and dark** icons — set a dark icon even for apps that don't ship one. Automatic backup and one-tap restore. Apps that use the new iOS 26 layered icon are detected and flagged as possibly unsupported.\n- **WeType (微信输入法) Skin** (Tools → WeType Input Method Skin): recolor the keyboard and replace its key and toolbar icons, import `.zip` skin packs, separate light/dark configs, automatic backup and one-tap restore.\n- **System Font replacement**: replace the system font (iOS 27 compatible).\n- **SpringBoard tweaks**: status-bar time format, hide icon labels, Dock columns, Home Screen grid, grid App Switcher, upside-down mode and UIKit debug overlays, plus SpringBoard preferences / hidden settings.\n"
+        },
+        {
+          "version": "0.2.6",
+          "buildVersion": "1",
+          "date": "2026-12-20T17:15:54Z",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.6/Facet_0.2.6.ipa",
+          "size": 2621336,
+          "minOSVersion": "16.0",
+          "sha256": "fb7641b3f4991f6e57b71028038d2dbed7369de3f883cabe1bdca7362c3e0978",
+          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/main/CHANGELOG_ZH-CN.md)\n\n### Switch Operation & Verification Guide (PDF)\n\n- **English**: [`Facet_Switches_Verification_Guide_EN.pdf`](https://github.com/huami1314/Facet/releases/download/v0.2.6/Facet_Switches_Verification_Guide_EN.pdf)\n- **简体中文**: [`Facet_Switches_Verification_Guide_ZH.pdf`](https://github.com/huami1314/Facet/releases/download/v0.2.6/Facet_Switches_Verification_Guide_ZH.pdf)\n\n### Added\n\n- **AirDrop Permanent “Everyone” Mode** (Tools → AirDrop): removes the 10-minute automatic revert back to “Contacts Only” across all regions (including Mainland China models). Applies immediately without rebooting or respringing, with optional direct “Everyone” switch and one-tap restore.\n- **Apple Watch Cross-Version Pairing** (Tools → Watch Pairing): unlocks `NanoRegistry` compatibility bounds and retired chip-ID restrictions so lower-iOS iPhones can pair newer watchOS watches without updating iOS, and newer iOS can pair older Apple Watch models (existing paired Watch data is preserved).\n- **Liquid Glass Customization** (Tools → Liquid Glass): live preview card; applies on Refresh SpringBoard:\n  - **Hide iOS 27 black drop shadows under clear Liquid Glass**: removes the dark shadows beneath transparent Liquid Glass controls and bars for a cleaner appearance (verify with Home Screen icons set to **Clear** mode).\n  - **Per-surface rim highlight removal**: strip bright specular borders independently on the Dock, folders, widgets, or across all surfaces while keeping glass refraction.\n  - **Surface & app controls**: revert Dock to classic blur, enable flat Home Screen icons, enable Liquid Glass on older-SDK native UIKit/SwiftUI apps, override developer `Info.plist` Liquid Glass opt-outs, and adjust highlight/border opacity.\n- **CarPlay Wallpaper Replacement** (Tools → CarPlay Wallpaper): preview Dark and Light CarPlay wallpapers, replace single or batch slots at native dimensions with automatic backups and restore; reconnect CarPlay to apply.\n- **New System Tweaks** (apply on Refresh SpringBoard): **numeric Wi-Fi / signal RSSI (`dBm`) in status bar**, **single-tap status bar to open Control Center** (tap left time or right signal/battery area outside the Dynamic Island pill), **suppress “No SIM Card Installed” alerts**, **allow window resizing for all apps**, skip unlock icon fly-in animation, disable App Switcher snapshots, disable wallpaper parallax, allow notification banners during screen sharing, haptic tap on Raise to Wake, and show internal diagnostic widgets.\n- **Lock Screen Passcode Theme** (#23): import `.passthm` or ZIP archives containing `0–9` key artwork, preview all ten keys, apply at native dimensions with verified backups, save themes locally, and restore original artwork.\n- **Wallet Card Face gallery, text overlay, bulk apply & skin packs** (#41): 50+ built-in card designs across 8 categories, custom text overlay in the crop sheet, bulk apply across all Wallet cards, and `.js"
+        },
+        {
+          "version": "0.2.5",
+          "buildVersion": "1",
+          "date": "2026-12-16T08:44:08Z",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.5/Facet_0.2.5.ipa",
+          "size": 1621341,
+          "minOSVersion": "16.0",
+          "sha256": "c16697ec012288ae296ffea6f661157a5c0ff274eb9c72f4e66cd51a9eea7b6f",
+          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.2.5/CHANGELOG_ZH-CN.md)\n\n### Improved\n\n- **Auto-activate Sandbox Token**: Opening **About → Sandbox Token (blobswap)** now automatically activates and refreshes the transferable sandbox-extension token in the background once per session (without overwriting your clipboard or showing a popup), so you don't need to tap Activate every time you revisit the page.\n\n"
+        },
+        {
+          "version": "0.2.4",
+          "buildVersion": "1",
+          "date": "2026-12-16T08:26:25Z",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.4/Facet_0.2.4.ipa",
+          "size": 1620319,
+          "minOSVersion": "16.0",
+          "sha256": "f6abc9b64a8e41369ed8594cc058d26c6ade65da47f6d14949c0b856e48dd16f",
+          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.2.4/CHANGELOG_ZH-CN.md)\n\n### Added\n\n- **Built-in Activation Helper (Generate & Copy Sandbox Token)**: Facet can now grant and issue transferable read-write sandbox-extension tokens (`Containers/Data/Application`, `Media`, `Library`) directly from **About → Sandbox Token (blobswap)** and copy them to the clipboard, so other Bundle IDs (another Facet build or other hotd0g tools) can paste and run without an explicit App ID match.\n\n### Improved\n\n- Clearer XPC / Bundle ID mismatch error message guiding users to match the Bundle ID to the signing certificate's App ID or sign via SideStore / AltStore / LiveContainer / a wildcard certificate.\n- Fixed `isUnsandboxed` detection so importing a `/private/var/mobile/Media` sandbox token can no longer falsely classify a sandboxed build as TrollStore unsandboxed.\n\n"
+        },
+        {
+          "version": "0.2.3",
+          "buildVersion": "1",
+          "date": "2026-12-14T12:46:40Z",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.3/Facet_0.2.3.ipa",
+          "size": 1597951,
+          "minOSVersion": "16.0",
+          "sha256": "95b297463ec022dcf064fcc37fe1a230ffc49f8d82deb02b492b0bfd9aa6cebe",
+          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.2.3/CHANGELOG_ZH-CN.md)\n\n### Added\n\n- **iPhone Duo & iPad adaptive display support**: supports full-screen resizing on unfolded inner displays and all orientations without triggering the unadapted compatibility prompt.\n- **Expanded Camera switches** (automatically filtered by device model and iOS version):\n  - Always-on top indicators: live physical lens aperture, manual focus position, and Dual Capture front PIP indicator.\n  - Practical switches: single shot on self-timer (disables 10-photo burst), preserve all Camera settings, night starburst mitigation, C2PA provenance capture, orientation guide overlay, mute video recording audio, and alternate Camera UI layout.\n  - Advanced overrides: Personal Photographer mode (iOS 27+), plus Smart Framing, Cinematic audio mixing, TrueVideo, and Ultra Wide/Telephoto Night mode on older models.\n- **Four new System Tweaks groups** (all with in-place backups and one-tap restore):\n  - **Display**: high refresh rate and Variable Refresh Rate (VRR) on external USB-C displays.\n  - **Safari**: unlimited tabs (removes the 500-tab limit) and built-in automatic dark mode for web pages (iOS 27+).\n  - **Clipboard**: disable Universal Clipboard while keeping Handoff, announce all silent background pastes, and play a sound on paste.\n  - **Accessibility**: hide the Back Tap confirmation banner, enhanced percussion/vocals in Music Haptics, and AssistiveTouch bubble mode.\n\n### Fixed\n\n- Fixed Call Tones silencing failing on iOS 27 devices where `StopDisclosure.caf` is absent or replaced by a directory.\n- Fixed preference backup permission errors when saving System Tweaks or Camera switches on some systems.\n- Fixed \"Dual front & rear video\" resetting after a force restart.\n\n"
         }
-      ],
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {}
-      },
-      "iconURL": "https://raw.githubusercontent.com/gtolog/bytenbox-ipa-collections/main/icons/Facet.png"
+      ]
     },
     {
       "name": "MusicFree",
       "bundleIdentifier": "com.anonymous.musicfree",
       "developerName": "zhuguibiao",
-      "subtitle": "中文 | English",
-      "localizedDescription": "中文 | English\n更多信息请参考原项目\n> 基于 MusicFree 修改和适配的 iOS 版本，提供可用的 IPA 安装包。",
+      "subtitle": "插件化音乐播放器",
+      "localizedDescription": "插件化音乐播放器",
+      "iconURL": "https://raw.githubusercontent.com/gtolog/bytenbox-ipa-collections/main/icons/MusicFree.png",
+      "tintColor": "#007AFF",
       "category": "music",
-      "tintColor": "FF6B35",
       "versions": [
         {
           "version": "1.0.1",
@@ -75,13 +244,476 @@
           "downloadURL": "https://github.com/zhuguibiao/MusicFree-ios/releases/download/v1.0.1-ios/MusicFree-v1.0.1-ios.ipa",
           "size": 21056188,
           "sha256": "bcd4d2349331d94dd15e56eea342eb3d62993f9039a81e57cac7ade508094ca9"
+        },
+        {
+          "version": "0.6.2",
+          "buildVersion": "1",
+          "date": "2025-10-16T06:34:52Z",
+          "downloadURL": "https://github.com/zhuguibiao/MusicFree-ios/releases/download/v0.6.2-ios/MusicFree.ipa",
+          "size": 8671758,
+          "minOSVersion": "15.1",
+          "sha256": "0c8ed0ee484ccbf1b3f7fa53c05ed0c82475557f3a49f0268df1d0ad3df2e6b1",
+          "localizedDescription": "1. 【优化】优化了软件启动速度\r\n2.  已经更新版本，支持了http请求，安卓和pc插件基本可以无缝使用\r\n3.  ipad.ipa 是ipad适配版本\r\n\r\n注：\r\n- 安装 ipa 可用 [AltStore](https://faq.altstore.io/)"
+        },
+        {
+          "version": "0.6.1",
+          "buildVersion": "1",
+          "date": "2025-08-07T08:01:12Z",
+          "downloadURL": "https://github.com/zhuguibiao/MusicFree-ios/releases/download/v0.6.1/MusicFree.ipa",
+          "size": 8654473,
+          "minOSVersion": "15.1",
+          "sha256": "c3ac96add0ed3aee6343e422ec07e7f7910dc35c97eba9df40596d944251e20f",
+          "localizedDescription": "1. 修复进入软件时播放进度丢失的问题\r\n2. 修复某些情况下无法添加到歌单的问题\r\n\r\n注：\r\n-  .ipa 是最新优化的，ipa_old是老的（因为想保持版本号和原作者保持一致，没开新版本）\r\n- 安装 ipa 建议用 [AltStore](https://faq.altstore.io/)"
         }
-      ],
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {}
-      },
-      "iconURL": "https://raw.githubusercontent.com/gtolog/bytenbox-ipa-collections/main/icons/MusicFree.png"
+      ]
+    },
+    {
+      "name": "WQFiles",
+      "bundleIdentifier": "cz.kolbi.wqfiles",
+      "developerName": "kolbicz",
+      "subtitle": "文件管理与应用数据清理",
+      "localizedDescription": "WQ Files is a file browser, app data manager and cache cleaner for iOS 15 and later. On iOS 26 and 27 it is built on worsequery; on iOS 15, 16, 17 and 18, and on iOS 27.3 beta 2 or later, it uses hotd0g instead. Both are sandbox",
+      "iconURL": "https://raw.githubusercontent.com/gtolog/bytenbox-ipa-collections/main/icons/WQFiles.png",
+      "tintColor": "#007AFF",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "0.9.95",
+          "buildVersion": "164",
+          "date": "2026-12-28T20:18:21Z",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.95/WQFiles.ipa",
+          "size": 4448155,
+          "minOSVersion": "15.0",
+          "sha256": "c177e098789f6c333f48a929fab64077e063db19c89006408602aeeef2a2d509",
+          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and later it needs a FileProvider carrier, which WQ Files now sets up by itself. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n# Worse Query Files 0.9.95\n\nFavorites keep working when an app gets a new folder, the Cache Cleaner can leave out small apps, and WQ Files can open items that their own permissions lock.\n\n## New\n\n- **Minimum Size in the Cache Cleaner (#155):** **Select → Minimum Size** hides apps with less than 1, 10, 50, 100 or 500 MB to clean. Hidden apps are never cleaned from this screen. Crash Logs and folders you added yourself stay in the list. It is off by default, and shortcuts don't use it.\n\n## Improved\n\n- **Favorites follow their app (#154):** iOS gives an app a new folder when you install it again, and sometimes when it is updated. A Favorite in an app's data stopped opening then. It now remembers its app, finds the new folder when you tap it, and keeps its name and place.\n  - Open WQ Files once after updating, so that your existing Favorites can learn which app they belong to.\n  - A Favorite that is already broken is repaired only if iOS still knows whose folder it was. Otherwise, remove it and add the folder again.\n- **Change and Open (#152):** some apps take away the read permission of their own files or folders. The \"No access\" message now has a button that adds just the permission needed and opens the item. Items that belong to root still can't be opened. The app may have locked the item on purpose, and WQ Files doesn't change the permissions back afterwards.\n\n## Credit\n\n001-001haha reported the broken Favorites ([#154](https://github.com/kolbicz/WQFiles/issues/154)), eyyybroo suggested the minimum size ([#155](https://github.com/kolbicz/WQFiles/issues/155)), and free-as-bird reported the locked files ([#152](https://github.com/kolbicz/WQFiles/issues/152)).\n\nSandbox escapes: worse_query by forcequit ([@forcequitOS](https://x.com/forcequitOS)) and hotd0g by lost ([@lost_fnm](https://x.com/lost_fnm)), both GPL-3.0-or-later.\n"
+        },
+        {
+          "version": "0.9.94",
+          "buildVersion": "163",
+          "date": "2026-12-27T15:44:10Z",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.94/WQFiles.ipa",
+          "size": 4429123,
+          "minOSVersion": "15.0",
+          "sha256": "b3c331800829c81fc09d4e453878c91ff2ed198006dc55b06fa91b532cb87d37",
+          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and later it needs a FileProvider carrier, which WQ Files now sets up by itself. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n# Worse Query Files 0.9.94\n\nYour photo, music and ringtone folders are better protected. You can delete photos and videos through the Photos library, so no thumbnail stays behind. Videos open without controls over them, and hotd0g Local Setup is now a simple check.\n\n## New\n\n- **Delete from Photos (#149):** when you delete photos or videos in `DCIM`, you can now choose **Delete from Photos**. It deletes them through the Photos library, so no thumbnail stays behind.\n  - iOS asks for access to your photos the first time and confirms each delete.\n  - The item moves to Recently Deleted in the Photos app, and iOS removes its file about 30 days later.\n  - With iCloud Photos, it is deleted on all your devices.\n\n## Improved\n\n- **Photo and music folders (#147):** WQ Files no longer deletes any folder inside `DCIM`, `PhotoData` or `iTunes_Control` in `/private/var/mobile/Media`, such as `100APPLE` or `Ringtones`. Before, only these three folders themselves were protected. `Purchases`, `Recordings` and `Books` can't be deleted as a whole either. This also applies to shortcuts. You can still delete single files.\n- **Opening Media (#147):** with **Automatic**, WQ Files now tries hotd0g first for `/private/var/mobile/Media`. Unlike worse_query, it doesn't need a temporary link to the folder.\n- **Cleaning in the Log (#147):** the Log now names each app or folder the Cache Cleaner cleaned, and how much was freed. **Clean All App Caches** in Shortcuts logs each app it freed space from.\n- **Videos open without controls (#144):** tap once to show them. Swipe down to close the video.\n- **Check hotd0g (#151):** this replaces **hotd0g Local Setup** in **Settings → Troubleshooting**. It tests whether hotd0g can open the app folders, and asks you for a folder only if WQ Files couldn't set it up by itself.\n\n## Fixed\n\n- **\"No access\" on files you can unlock (#152):** some apps take away the read permission of their own files. WQ Files said that no app without root could open them. It now tells you which permissions to set.\n\n## Credit\n\nBionicblood reported the video controls ([#144](https://github.com/kolbicz/WQFiles/issues/144)) and the leftover thumbnails ([#149](https://github.com/kolbicz/WQFiles/issues/149)). free-as-bird reported the problems with Local Setup ([#151](https://github.com/kolbicz/WQFiles/issues/151)) and the wrong message ([#152](https://github."
+        },
+        {
+          "version": "0.9.93",
+          "buildVersion": "162",
+          "date": "2026-12-25T22:20:46Z",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.93/WQFiles.ipa",
+          "size": 4409193,
+          "minOSVersion": "15.0",
+          "sha256": "7df95e65ebc7ce622a78abff561f760453ddf7dfc3d18d497c3dba3a1f329e32",
+          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and later it needs a FileProvider carrier, which WQ Files now sets up by itself. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n# Worse Query Files 0.9.93\n\nhotd0g no longer depends on finding a suitable folder on your device, so you shouldn't have to choose one in Local Setup any more. On iOS 26, WQ Files recognizes almost all app extensions. Full-screen pictures no longer have a ✕ over them. The text editor has line numbers, and you can create new files.\n\n## New\n\n- **Line numbers (#148):** the text editor shows the number of each line on the left, also for plists opened as text. A long line that wraps has one number. The numbers aren't part of the text, so they are never copied or saved.\n- **New File (#148):** a folder's ••• menu now has **New File** next to **New Folder**. It creates an empty file with the name you type; tap the file to write in it. An existing file is never replaced.\n\n## Improved\n\n- **hotd0g without choosing a folder:** on iOS 18 and later, hotd0g needs a so-called carrier. On iOS 15, 16 and 17 it works without one, and on iOS 26 and iOS 27 up to 27.3 beta 1 worse_query usually does the work, so hotd0g is rarely needed there. WQ Files already looked for one in its own Documents folder and in iCloud Drive. If neither works, it now makes a placeholder itself.\n  - Tested on iOS 15.8.8, 16.4, 17.3.1, 18.5, 26.7.1, 27.2.1 and 27.3.1.\n  - The placeholder is used only if it really opens the app folders. Otherwise you can still choose a folder in **Settings → Troubleshooting → hotd0g Local Setup**.\n  - If hotd0g already worked for you, nothing changes.\n- **Nothing covers a picture (#144):** the ✕ on full-screen pictures is gone. Close a picture by swiping from the left edge, or tap once and use the back arrow. If it isn't zoomed, you can also pull it down. With VoiceOver on, the ✕ stays.\n- **Rename is on the left swipe (#145):** swiping a file or folder left now shows **Delete** and **Rename**. Swiping right no longer shows Rename, so on iOS 26 and later it goes back to the previous folder, wherever you swipe.\n- **Protected photo and music folders:** `DCIM`, `PhotoData` and `iTunes_Control` in `/private/var/mobile/Media` hold your photos, videos, synced music and ringtones. WQ Files no longer deletes, moves or renames these folders. You can still delete what's inside, but WQ Files warns you first.\n\n## Fixed\n\n- **Leaving a zoomed picture:** swiping from the left edge now goes back there too. Before, it only moved the picture.\n- **App extensions on iOS"
+        },
+        {
+          "version": "0.9.92",
+          "buildVersion": "161",
+          "date": "2026-12-24T13:22:11Z",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.92/WQFiles.ipa",
+          "size": 4390961,
+          "minOSVersion": "15.0",
+          "sha256": "f56f04d6a9b323842715ba13f2ce81736861d8ec843c017c04d4117d8aed59ca",
+          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n# Worse Query Files 0.9.92\n\nPictures and videos open in full screen, and you can zoom into pictures. Files and whole folders can go to the Files app without a ZIP. When you move a file with a very long name, Cancel stays within reach. The Apps list no longer flickers during a scan.\n\n## New\n\n- **Zoom for pictures (#140):** pinch or double-tap to zoom in, and drag to move around.\n- **Save to Files… (#143):** hands files and folders to the Files app as they are, without a ZIP. Choose a folder on the device, in iCloud Drive or on a connected drive.\n  - It's in the touch and hold menu, also in search results. To save several items at once, tap **Select** and then the Share button.\n  - The originals stay where they are, and files keep their date.\n  - Items that can't be read and links are left out. WQ Files tells you how many before you choose the folder.\n  - The items are copied into WQ Files first, so a large folder needs that much free space for a while.\n\n## Improved\n\n- **Pictures in full screen (#140):** pictures open without bars. Tap once to show the filename, Share and Open As, and tap again to hide them. Close with ✕, by pulling the picture down or by swiping from the left edge.\n- **Videos in full screen (#140):** videos open directly in full screen, and ✕ or a swipe down leads straight back to the folder. Pinching switches between fitting and filling the screen; the iOS video player can't zoom further. Audio files open as before.\n- **WQ Files in the Files app (#143):** it always appears there under On My iPhone. Before, it was missing until the first backup, because the Files app hides apps with an empty folder.\n- **Share Names and Share Paths** in a selection are now in the menu of the Share button, next to Save to Files….\n\n## Fixed\n\n- **Flickering Apps list:** the rows stay still while a scan runs, and only the progress line changes. Before, the text could get lighter and darker each time new icons arrived, mostly with **App Store Icons** on. Icons in the Cache Cleaner and in folders now appear without the flicker too.\n- **Cancel when moving (#141):** a very long filename no longer pushes Cancel and Move Here off the screen.\n- **Missing bottom bar (#128):** if the bar disappears on a start screen, it should come back after about a second. The cause isn't known yet. If you see it happen, please send the Log; the line starts with `bottom bar:`.\n\n## Translations\n\n- Every"
+        },
+        {
+          "version": "0.9.91",
+          "buildVersion": "160",
+          "date": "2026-12-23T14:59:39Z",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.91/WQFiles.ipa",
+          "size": 4370774,
+          "minOSVersion": "15.0",
+          "sha256": "10d678ca6abefae0c0b6591a73ea2c2e4e179846b62710c03edd136a5ae90759",
+          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n# Worse Query Files 0.9.91\n\nZIPs and shared backups can be larger than 4 GB. Moving a folder can merge it into one with the same name. You can lock a file so nothing changes it, delete files without keeping a copy, search in plist files, and give backups and Favorites your own names.\n\n## New\n\n- **Merge folders when moving (#134):** when a folder with the same name is already there, **Move Here** now asks. Before, it refused the move.\n  - **Merge and Replace** works as in Import Folder: new files are added, files with the same name are replaced, and everything else stays.\n  - Replaced files are backed up first, together in one backup.\n  - The move is checked before anything changes. If it fails later, everything is put back as it was.\n  - The files of a SQLite database move together. A database that's in use isn't moved.\n  - Close the app that uses the files first.\n- **Lock a file (#101):** touch and hold a file, choose **Get Info** and tap **Locked**. Until you unlock it, the file can't be changed, replaced, renamed or deleted, not even by iOS unless it removes the lock.\n  - A tester's locked file in Library/Caches kept its changes after a restart on iOS 27.3.1.\n  - It works for files, not folders. iOS may refuse to lock some files.\n  - The app or iOS service that uses the file may stop working correctly.\n  - Copies and backups of a locked file aren't locked. Cache Cleaner still removes locked files.\n- **Delete Permanently (#135):** next to **Delete**. It keeps no copy in Backups, so it asks a second time. Backups made earlier stay.\n- **Search in plist files (#126):** the search field in the plist editor finds keys and values at every level below the one you're in, up to 500 matches. Tap a match to go to it.\n- **Names for backups (#139):** tap an app in Apps and choose **Rename Backup…**, or touch and hold a backup in App Backups and choose **Rename**. The name is shown with the date, so backups of several accounts are easy to tell apart.\n  - The name stays with the backup when you share it and import it on another device with this version.\n  - Backups from old versions without a backup manifest can't be named.\n- **Names for Favorites (#136):** touch and hold a Favorite and choose **Rename**. The folder itself isn't renamed. Leave the name empty to show the original one again.\n- **Load Apps Automatically (#138):** turn it off in Settings and Apps and App Data no longer rea"
+        },
+        {
+          "version": "0.9.90",
+          "buildVersion": "144",
+          "date": "2026-12-22T12:24:13Z",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.90/WQFiles.ipa",
+          "size": 4304521,
+          "minOSVersion": "15.0",
+          "sha256": "b7ea6801a788bc3c912b222abfe83194766fa65a2137135dfda799ed5993e386",
+          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n# Worse Query Files 0.9.90\n\nA pie chart shows what takes up the space in a folder. Importing a folder can merge into the one that's already there. You can search inside text files, use a more compact list, and open WebP pictures and animated GIFs. On iOS 27.2 and later, Library/Caches and Library/Preferences open again.\n\n## New\n\n- **Disk Usage (#133):** a pie chart of what takes up the space, in the ••• menu of every folder and of lists like App Data.\n  - Tap a slice or a row to go deeper. Small items are grouped as **Other**.\n  - A progress bar shows which folder is being measured. Percentages appear when it's done.\n  - Touch and hold a row and choose **Show in Folder** to delete, move or share the item.\n- **Merge folders on import (#132):** when a folder with the same name is already there, **Import Folder** now asks. Before, it always imported a second folder, like \"Documents 2\".\n  - **Merge and Replace** adds the new files and replaces those with the same name. Files that are only on the device stay.\n  - Replaced files are backed up first, together in one backup.\n  - The import is checked before anything changes. If a file fails later, everything is put back as it was.\n  - A SQLite database is replaced as a whole, so rows from the old one can't end up in the new one.\n  - Close the app that uses the files first.\n- **Search in text files (#126):** tap the magnifying glass in the text viewer. On iOS 16 and later it uses the iOS find bar, with previous and next.\n- **Compact List (#127):** a third folder view in the ••• menu, with one line per item and the size on the right, so about twice as many fit on the screen. Sorted by date, it shows the date instead.\n- **Swipe right to rename (#127)** in folders.\n\n## Improved\n\n- **Pictures (#129):** WebP, TIFF, BMP, ICO and every other picture format iOS can read now open directly as a picture. Many of them opened in the hex viewer before.\n- **Animated pictures (#129):** GIF, WebP and PNG animations play instead of showing only the first frame.\n- **Wi-Fi Sharing uploads:**\n  - The page checks before sending whether the file fits and may be uploaded, so a large upload isn't refused only at the end.\n  - When an upload fails, the page shows the real reason.\n  - If you leave WQ Files during an upload, it gets the extra time iOS allows to finish. For large files, keep WQ Files on screen.\n- **Apps list:** the background shows through the "
+        },
+        {
+          "version": "0.9.80",
+          "buildVersion": "143",
+          "date": "2026-12-20T15:32:46Z",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.80/WQFiles.ipa",
+          "size": 4250537,
+          "minOSVersion": "15.0",
+          "sha256": "426153a269666d9209240994b8edf4e5ac6aa1824dea0a3a1adbb053257d20ff",
+          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n# Worse Query Files 0.9.80\n\nWindows let you keep several folders open and switch between them. Thumbnails load more reliably. SQLite databases now keep their -wal when you copy, delete, import or restore them, so rows don't go missing. Counts read correctly in every language. This version also has many smaller fixes from a full code review.\n\n## New\n\n- **Windows (#121):** keep several places open at once, like windows in Filza or tabs in Safari.\n  - **Opening:** touch and hold a folder, a container on Home, a Favorite or an app's container in Apps, and choose **Open in New Window**. Or tap **+** in the switcher to copy the window you're in, with all its tabs.\n  - **Switching:** the **Windows** button, always at the top left, shows how many windows are open. Tap it on any tab to see a card for each window, with a preview of where you left it, then tap one to switch.\n  - **Each window has its own tabs:** Home, Apps, Clean and Backups. A window remembers the tab you were on and what you opened in each one, so one window can be in Cache Cleaner while another is in an app's folder.\n  - **Closing:** use **×** on a card, or **Close Other Windows** in the ••• menu. Closing the last window takes you back to Home.\n  - **Limit:** up to 12 windows.\n  - **Restore Windows:** turn it on in Settings to get every window back after a relaunch. If a folder is gone, its window opens at the nearest folder that's still there. When it's off, only the window in front comes back, if **Reopen Last Folder** is on. After the update, the folder **Reopen Last Folder** remembered opens in the first window.\n  - **Language and text size:** places like App Data and App Backups are named in the language you use now, even in windows saved before you changed it. The window cards follow your text size.\n  - **Unsaved changes:** a window with unsaved changes asks before it closes.\n  - **Availability:** windows are in the new design only.\n- **Favorites order (#123):** tap **Edit** in the Favorites list, or **Edit Order…** in the Favorites ••• menu on Home, and drag a Favorite to its place.\n- **Plural forms:** item counts, selections, Delete, Move and Copy questions and app counts use the correct plural in 32 languages, following the language picked in WQ Files. English no longer says \"1 keys\".\n\n## Improved\n\n- **Thumbnails (#118):**\n  - Pictures just below the first screen often stayed blank although their thumbnai"
+        },
+        {
+          "version": "0.9.75",
+          "buildVersion": "141",
+          "date": "2026-12-18T17:00:09Z",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.75/WQFiles.ipa",
+          "size": 4056626,
+          "minOSVersion": "15.0",
+          "sha256": "8046962eaa844c6ebf930c0c147364bff81204a03ab9c153ca024e3c6a551f4b",
+          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n# Worse Query Files 0.9.75\n\nApp names and icons now work on the iOS 27.3 release. You can choose how far a search goes, including No Limit, and jump from a result to its folder. Deleting works in folders where only Rename did before. TrollStore users can update straight from the update banner.\n\n## New\n\n- **Search Limit (#114):** the search screen's ••• menu offers **1,000** (as before), **10,000**, **100,000** or **No Limit**. Picking a new limit runs the search again. Largest Files still lists the top 100 but looks through more files. When a search stops at the limit, its message points to this menu.\n- **Show in Folder (#114):** long-press a search result, in List or Icons, and choose **Show in Folder**. Its folder opens, scrolled to the item, with the item highlighted. The menu also offers Share and Copy Path.\n- **Update with TrollStore:** if you installed WQFiles-trollstore.tipa with TrollStore, tapping the update banner asks how to get the new version:\n  - **Install with TrollStore** hands the release's .tipa to TrollStore. This needs **URL Scheme** turned on in TrollStore's settings; otherwise iOS opens the Magnifier app.\n  - **Download in Browser** saves the .tipa so you can open it in TrollStore.\n  \n  On TrollStore Lite, the banner downloads the .tipa. Other installs still open the release page; SideStore and AltStore users who added the source get the update there.\n- **Tap a tab again to scroll up:** on a tab's start screen, tapping its tab again scrolls to the top, as in Apple's apps.\n\n## Fixed\n\n- **iOS 27.3 release:** iOS 27.3 (24C69) stores app records in a new layout. Apps showed no names, install state or icons, and folders under Data showed only their UUIDs. WQ Files now reads the new layout.\n- **Delete failed where Rename worked:** on iOS 27, deleting some files, for example under /private/var/mobile/Library, failed with \"Operation not permitted\" even though hotd0g could open the folder. Delete now requests access to the folder and tries again, as Rename and Move already did. This includes files inside a folder that is being deleted.\n- **App icons missing in the app switcher:** after WQ Files went to the background, its preview in the app switcher showed gray tiles, and the icons in Apps took a moment to reappear. Icons now stay loaded until iOS runs low on memory.\n- **Apps menu jumped during a scan (#114):** while Apps measured sizes, an app's menu could ju"
+        },
+        {
+          "version": "0.9.74",
+          "buildVersion": "140",
+          "date": "2026-12-17T12:20:40Z",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.74/WQFiles.ipa",
+          "size": 4032978,
+          "minOSVersion": "15.0",
+          "sha256": "91cbc99f016d9cf517da5e872663a5d5619553c913e24e63da6f463cd9bc6ccf",
+          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n# Worse Query Files 0.9.74\n\nSearch results now work like a folder, with details, sorting and the Icons view, and a folder's search field can search its subfolders. Go to Path suggests folders as you type. Several items can be copied at once, and sizes count the space a file really takes. On the iPhone Duo, WQ Files fills the whole open screen.\n\n## New\n\n- **Search subfolders from the search field (#112):** tap a folder's search field and choose **This Folder** or **Subfolders**. With Subfolders, type a name and tap Search to search everything below. The choice is remembered.\n- **Search results like a folder (#112):** in **Search Inside Folders** and **Largest Files**:\n  - Each result shows its size, kind and date, with the folder it's in below.\n  - ••• › **List** or **Icons**, and **Thumbnails**, the same setting as in folders.\n  - ••• › **Sort By**, in the same order as folders. Largest Files stays largest first.\n- **Copy several items (#112):** in Select, **Copy** sits next to Move, in folders and in search results. Open the destination and tap **Copy Here**. Anything moved or changed after you selected it is skipped and named, and the rest is copied. A name that's taken gets \"Name 2\".\n- **Path suggestions in Go to Path (#108):** as you type, matching folders and files appear under the field. Tap a folder to continue into it, like Tab in a shell, or a file to complete the path. Hidden entries appear once you type a dot. Where iOS won't list a folder, such as /private or /private/var, the folders on the way to the places WQ Files knows are suggested instead.\n- **Share Names / Share Paths:** in Select, share the selected names (in a folder) or full paths (in search results) as text, through AirDrop, Messages or Copy.\n\n## Changed\n\n- **Sizes count the space on disk (#110):** folder sizes, Apps, the Cache Cleaner and Largest Files count what a file takes on disk, as iOS Settings does. A sparse file, such as a disk image, no longer counts at its full length: its row shows \"(… on disk)\", and **Get Info** has an **On Disk** line.\n- **Sort By:** the direction is a choice of its own, such as **A–Z / Z–A**, **Newest / Oldest first** or **Largest / Smallest first**, instead of tapping the selected sort again.\n- **iPhone Duo (#111):** WQ Files fills the whole open screen, without the black bars or the strip on the right. iOS 27 sizes an app by the SDK its binary names; the build now n"
+        },
+        {
+          "version": "0.9.73",
+          "buildVersion": "139",
+          "date": "2026-12-16T11:50:24Z",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.73/WQFiles.ipa",
+          "size": 4009125,
+          "minOSVersion": "15.0",
+          "sha256": "55198380b09c66ada987b054de7225d95ee52db52e5ddc5810ceeda6695bce06",
+          "localizedDescription": "> **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\n> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n\n# Worse Query Files 0.9.73\n\nFolders can be shown as icons, pictures and videos get thumbnails, and search results can be selected to move or delete several at once. Files that iOS won't let you save now open read-only instead of failing at Save.\n\n## New\n\n- **Icons view:** in any folder, ••• › **List** or **Icons**. Icons is a grid of tiles with the same tap, long-press menu and Select as the list.\n- **Thumbnails:** pictures and videos show a preview in the list, the grid and search results. On by default. Pictures over 40 MB keep their icon.\n- **File kinds:** the list shows each file's kind, such as \"JPEG image\", between its size and date.\n- **Select search results:** in **Search Inside Folders** and **Largest Files**, tap Select, then move or delete several results at once. Deleting works the same way as on a folder screen.\n\n## Changed\n\n- **Files iOS won't let you save open read-only (#101).** Before a viewer opens, WQ Files checks whether the file can be saved, without changing it. If it can't, the text, plist, hex and SQLite viewers open read-only, so an edit no longer fails only when you tap Save. The text and hex viewers say \"read only\" at the top.\n- **Apps during a scan (#109):** tapping an app while a scan runs opens its sheet with **Open Data Folder** and **Copy Bundle ID**, instead of doing nothing. Back up, restore and clear become available when the scan is done. During a backup, restore or clear, taps still wait.\n- **hotd0g setup comes to you (#107):** when hotd0g is the only route, other apps' folders fail and there is no carrier, the startup check opens **Set Up hotd0g Without iCloud** by itself, once per launch. Before, you had to find hotd0g Local Setup in Troubleshooting.\n- **System Data and System Groups (#103)** are hidden when the signature has no App Group. Without one only hotd0g runs, and it can't reach those areas, so on iOS 27 they were offered but failed to open. A note about hotd0g is shown instead.\n\n## Fixed\n\n- **Apps, Cache Cleaner:** while a scan runs, the \"Last scanned\" line no longer shows the previous scan's date, which read like the running one's. It comes back with the old results if you pause.\n- **Cache Cleaner:** with folders or files you added yourself in the list, the heading now says how many items there are, instead of counting them as apps and extensions.\n- **Flow Home:** fixed a memory error in drawing the wave lines on the Flow c"
+        }
+      ]
+    },
+    {
+      "name": "Regitela",
+      "bundleIdentifier": "com.ichitaso.regitela",
+      "developerName": "ichitaso",
+      "subtitle": "iOS 文件浏览与系统工具箱",
+      "localizedDescription": "A file explorer and tweak toolbox for iOS, built on the worsequery and hotd0g sandbox escapes. Supports iOS 17.0 - 27.4 beta 1. Some features need the kernel Unlock (iOS 17.0 - 18.7.1 and 26.0.x); see Supported Versions.",
+      "iconURL": "https://raw.githubusercontent.com/gtolog/bytenbox-ipa-collections/main/icons/Regitela.png",
+      "tintColor": "#007AFF",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.2.0",
+          "buildVersion": "1",
+          "date": "2026-12-30T01:15:35Z",
+          "downloadURL": "https://github.com/ichitaso/Regitela/releases/download/v1.2.0/Regitela_1.2.0.ipa",
+          "size": 4153776,
+          "minOSVersion": "17.0",
+          "sha256": "4e488833a9112b06a2ae6e0360063aa1e72090c635debc3e0b18eb6d5ce3909c",
+          "localizedDescription": "- **Supervised Mode without the Unlock**: now works on iOS 17 - 27.4 beta 1 v2 (24D5036l) without the kernel Unlock, through the hotd0g sandbox escape\r\n- **iOS 27.3 - 27.4 beta 1**: Region, Charge Limit, Always On Display and Tap to Wake work again without worse_query. The System container browse, Restore and Advanced still need worse_query (iOS 27.0 - 27.3 beta 1)\r\n- **Call Recording Tone**: now also on iOS 27.4 beta 1\r\n- Only the tweaks and browse folders your device can use are shown. Without the Unlock, iOS 17 and 18 get Supervised Mode and the Media and Containers browse; iOS 26 adds Library and Call Recording Tone\r\n- How to Use and the README are updated for the new support range\r\n\r\nInstall the IPA with iLoader or AltStore Classic."
+        },
+        {
+          "version": "1.1.1",
+          "buildVersion": "1",
+          "date": "2026-12-19T14:19:51Z",
+          "downloadURL": "https://github.com/ichitaso/Regitela/releases/download/v1.1.1/Regitela_1.1.1.ipa",
+          "size": 4147230,
+          "minOSVersion": "17.0",
+          "sha256": "408b1470b88ed93fd90c3a8a8f05bd6f538519e60d376601635c8159d39043c9",
+          "localizedDescription": "- Mach-O viewer: CPU, platform and minimum OS, code signature, entitlements, linked libraries and segments for executables and dylibs\r\n- Extract tar, gz, bz2, xz, deb and other archives, not just zip\r\n- Minor fixes"
+        },
+        {
+          "version": "1.1.0",
+          "buildVersion": "1",
+          "date": "2026-12-13T21:39:13Z",
+          "downloadURL": "https://github.com/ichitaso/Regitela/releases/download/v1.1.0/Regitela_1.1.0.ipa",
+          "size": 4098466,
+          "minOSVersion": "17.0",
+          "sha256": "316e0a2344a75d7b63cc61ff5373bfb00745934bee302485d848ee1724bab60e",
+          "localizedDescription": "## What's New in 1.1.0\r\n\r\n- **Call Recording Tone**: a new tweak that replaces the tones iOS plays when call recording starts and stops with silence of the same length. It works sideloaded on iOS 26 and 27 through the hotd0g sandbox escape, and on jailbroken devices (call recording itself needs iOS 18.1). iOS 27 sideloaded and jailbreak are tested; iOS 26 sideloaded is not tested yet. The silenced tones are locked so iOS can't rebuild them on a restart; the originals are backed up and can be restored. Some places require everyone on a call to be told it is recorded - use this only where that's allowed.\r\n- **Browse the mobile home**: sideloaded on iOS 26 and 27 you can open /var/mobile's Containers, Media and Library, reached read-write through the hotd0g sandbox escape, even when iCloud Drive is off. App containers are listed by name in the Containers section. iOS 27 is tested; iOS 26 sideloaded is not tested yet.\r\n- **File viewers**: files open in a viewer that fits them - text editor, hex, property list editor, read-only SQLite browser or Quick Look - and the overflow menu switches the viewer and shows a file's info.\r\n- Localized into 17 languages.\r\n\r\nInstall the IPA with iLoader or AltStore Classic."
+        },
+        {
+          "version": "1.0.9",
+          "buildVersion": "1",
+          "date": "2026-12-06T20:19:06Z",
+          "downloadURL": "https://github.com/ichitaso/Regitela/releases/download/v1.0.9/Regitela_1.0.9.ipa",
+          "size": 3863425,
+          "minOSVersion": "17.0",
+          "sha256": "4a32d52025732024cfe92b3e701a816359c1a9c93da2b293c7c11565c3b850bd",
+          "localizedDescription": "## What's New\r\n\r\n- **Restore**: shows a warning when the backup has keychain data, which isn't restored. Some apps may ask you to log in again.\r\n- If an app doesn't look right after restoring over it, delete and reinstall the app, then restore again.\r\n\r\n## Installation\r\n\r\nInstall the IPA with [iLoader](https://github.com/nab138/iloader) or [AltStore Classic](https://altstore.io). Impactor is no longer developed. Sideloadly still doesn't work, because it removes the App Group."
+        },
+        {
+          "version": "1.0.8",
+          "buildVersion": "1",
+          "date": "2026-12-06T19:29:16Z",
+          "downloadURL": "https://github.com/ichitaso/Regitela/releases/download/v1.0.8/Regitela_1.0.8.ipa",
+          "size": 3859106,
+          "minOSVersion": "17.0",
+          "sha256": "665a0565a9ad481a0784ceb462e78bea714fdf1fea2b364837f1854d061f1b17",
+          "localizedDescription": "## What's New\r\n\r\n- **Restore tab**: restore an app's data and App Groups from a backup made with IconTweak (choose the app's folder), IconTweak2 (.tar) or Apps Manager (.adbk). Apps inside LiveContainer can be restored too.\r\n  - Quit the app before restoring.\r\n  - The keychain isn't restored, so some apps may ask you to log in again.\r\n  - Works on iOS 27, on iOS 17 - 18 after Unlock, and on jailbroken devices.\r\n- **Log tab**: added a share button to send the whole log.\r\n\r\n## Installation\r\n\r\nInstall the IPA with [iLoader](https://github.com/nab138/iloader) or [AltStore Classic](https://altstore.io). Impactor is no longer developed. Sideloadly still doesn't work, because it removes the App Group."
+        },
+        {
+          "version": "1.0.7",
+          "buildVersion": "1",
+          "date": "2026-11-22T13:13:43Z",
+          "downloadURL": "https://github.com/ichitaso/Regitela/releases/download/v1.0.7/Regitela_1.0.7.ipa",
+          "size": 3785530,
+          "minOSVersion": "17.0",
+          "sha256": "d295bac8b985ba0c97b8f8aebe6d4d4c54e8e4919a4fa03fc97e73622926d73a",
+          "localizedDescription": "## What's New\r\n\r\n### Fixes\r\n- **Jailbroken devices (rootless and roothide .deb)**: Charge Limit, Always On Display, Tap to Wake and Region could fail with \"MobileGestalt-original.plist does not exist\" when the Documents folder was missing. Regitela now creates it before saving its backup of the MobileGestalt cache (#8).\r\n\r\n> [!NOTE]\r\n> Tested: the roothide .deb on iPhone 11 Pro (iOS 26.0.1) with the Documents folder removed."
+        },
+        {
+          "version": "1.0.6",
+          "buildVersion": "1",
+          "date": "2026-11-20T20:33:32Z",
+          "downloadURL": "https://github.com/ichitaso/Regitela/releases/download/v1.0.6/Regitela_1.0.6.ipa",
+          "size": 3784869,
+          "minOSVersion": "17.0",
+          "sha256": "004bd1b1f63648d1b868987a908d156c6c43a256e9a6731e147177319299c70a",
+          "localizedDescription": "## What's New\r\n\r\n### Browse\r\n- **Import**: in the ••• menu, pick one or more files in the Files app (including iCloud Drive) to copy them into the folder you are in.\r\n\r\n### Install\r\n- Jailbroken devices: my repo (https://cydia.ichitaso.com) now has a roothide .deb as well as the rootless one.\r\n\r\n> [!NOTE]\r\n> Tested: Import on iPad (7th generation, iOS 18.3.2) after Unlock, and the roothide .deb on iPhone 11 Pro (iOS 26.0.1)."
+        },
+        {
+          "version": "1.0.5",
+          "buildVersion": "1",
+          "date": "2026-11-17T23:07:30Z",
+          "downloadURL": "https://github.com/ichitaso/Regitela/releases/download/v1.0.5/Regitela_1.0.5.ipa",
+          "size": 3782806,
+          "minOSVersion": "17.0",
+          "sha256": "40c25dca5f6d12c61450a2d01ccdf9b18ac38d8232349874502a6210c74e841a",
+          "localizedDescription": "iOS 18.7.2 and later no longer offer the kernel Unlock, and the UAE region is added.\r\n\r\n## What's New\r\n\r\n### Fixes\r\n- **iOS 18.7.2 - 18.x**: Unlock is no longer offered. The kernel bug was patched in iOS 18.7.2, so the exploit could hang or panic the device there (#3, #5).\r\n\r\n### Region\r\n- **UAE (AE/A)** is added to the region list. FaceTime may not work with this region on some carriers.\r\n\r\n### Install\r\n- [AltStore Classic](https://altstore.io) works as well as Impactor.\r\n- Jailbroken devices: Regitela is now on my repo (https://cydia.ichitaso.com) as a rootless .deb. It runs without a sandbox, so every feature works.\r\n\r\n> [!IMPORTANT]\r\n> **iOS 27.3 patches worse_query.** Regitela won't work on iOS 27.3 or later, so don't update if you want to keep using it.\r\n\r\n> Install with [Impactor](https://github.com/claration/impactor/releases) or [AltStore Classic](https://altstore.io). Sideloadly strips the App Group entitlement, which breaks every feature.\r\n\r\n## Supported\r\n- iOS 17.0 - 18.7.1: after Unlock (not on A10 with iOS 17, A18, M4 or jailbroken devices)\r\n- iOS 26.0 - 26.7.2: the Tweaks after Unlock on 26.0.x\r\n- iOS 27.0 - 27.2.1: every feature\r\n\r\n## Credits\r\n- [forcequit](https://github.com/forcequitOS): worse_query and pathleak\r\n- [wh1te4ever](https://github.com/wh1te4ever): darksword-kexploit-fun (used with permission)\r\n- [opa334](https://github.com/opa334): XPF/ChOma and the kernel r/w technique behind darksword\r\n- [TheRealClarity](https://github.com/TheRealClarity): ClearSword"
+        },
+        {
+          "version": "1.0.4",
+          "buildVersion": "1",
+          "date": "2026-11-17T07:11:54Z",
+          "downloadURL": "https://github.com/ichitaso/Regitela/releases/download/v1.0.4/Regitela_1.0.4.ipa",
+          "size": 3782768,
+          "minOSVersion": "17.0",
+          "sha256": "af3421b88ee2699cc07aa58d2b687655b15a033d595832967937a55ed607646a",
+          "localizedDescription": "Kernel access now reaches iOS 17 and 18: on a supported device without a jailbreak, Unlock once and the Tweaks, Browse and Advanced all work.\r\n\r\n## What's New\r\n\r\n### iOS 17 / 18\r\n- **Kernel Unlock on iOS 17 and 18**: worse_query and geod don't work below iOS 26, so Regitela now routes every path through the kernel after you Unlock. Supervised Mode, Region, the MobileGestalt tweaks, Browse and Advanced all become available.\r\n- Before Unlock, features that can't work yet are hidden instead of failing.\r\n- **Jailbroken devices**: Unlock is turned off, because running the exploit on top of a jailbreak can panic or hang the device. A short note on the Home screen explains this.\r\n- **A10 on iOS 17** is not supported: the exploit hangs on that combination. A10 on iOS 18 works (Unlock takes 1–2 minutes).\r\n\r\n### Fixes\r\n- **iPadOS 18**: Pushed screens no longer shift under the tab bar when you scroll.\r\n- Included a fix from ClearSword that keeps the kernel route from reading past its mapping.\r\n\r\n> [!IMPORTANT]\r\n> **iOS 27.3 beta 2 patches worse_query.** Regitela won't work on iOS 27.3 or later, so don't update if you want to keep using it.\r\n\r\n> [!NOTE]\r\n> Tested on iOS 17/18: iPad Pro 11-inch (A12X, iOS 17.0) and iPad (7th generation, A10, iOS 18.3.2). Other devices are untested.\r\n\r\n> Install with [Impactor](https://github.com/claration/impactor/releases). Sideloadly strips the App Group entitlement, which breaks every feature.\r\n\r\n## Supported\r\n- iOS 17.0 - 18.x: after Unlock (not on A10 with iOS 17, A18, M4 or jailbroken devices)\r\n- iOS 26.0 - 26.7.2: the Tweaks after Unlock on 26.0.x\r\n- iOS 27.0 - 27.2: every feature\r\n\r\n## Credits\r\n- [forcequit](https://github.com/forcequitOS): worse_query and pathleak\r\n- [wh1te4ever](https://github.com/wh1te4ever): darksword-kexploit-fun (used with permission)\r\n- [opa334](https://github.com/opa334): XPF/ChOma and the kernel r/w technique behind darksword\r\n- [TheRealClarity](https://github.com/TheRealClarity): ClearSword"
+        },
+        {
+          "version": "1.0.3",
+          "buildVersion": "1",
+          "date": "2026-11-14T16:29:35Z",
+          "downloadURL": "https://github.com/ichitaso/Regitela/releases/download/v1.0.3/Regitela_1.0.3.ipa",
+          "size": 3777792,
+          "minOSVersion": "17.0",
+          "sha256": "6a6c1c53a607978e818a64f32c1c87520dc22d1ed5fdb500fe9c5abd5594c2b9",
+          "localizedDescription": "Regitela v1.0.3\r\n\r\nKernel access for iOS 26.0.x - Supervised Mode and Region now work without iOS 27 or a jailbreak.\r\n\r\nWhat's new\r\n\r\n- Kernel access backend. On iOS 26.0.x, Supervised Mode, Region, and the MobileGestalt tweaks (Charge Limit, Always On Display, Tap to Wake) now work through a one-time kernel unlock. Previously these needed iOS 27 or a jailbreak. Built on darksword-kexploit-fun (https://github.com/wh1te4ever/darksword-kexploit-fun) by wh1te4ever, used with permission.\r\n- Unlock screen. A dedicated screen runs the exploit up front with a live log, so tapping a tweak no longer triggers it silently. Unlock once per launch; the tweaks then apply instantly.\r\n- UI. Larger, rounded icons in the container list; Return now dismisses the keyboard in the Target Path field.\r\n- Localization. The Unlock screen and How to Use are translated into all 17 languages.\r\n\r\nSupported\r\n\r\n- iOS 27: Tweaks and Browse (worse_query).\r\n- iOS 26.0.x: Tweaks after Unlock (kernel). Not on A18 / A18 Pro / M4.\r\n- iOS 26 / 27: Region and MobileGestalt read on any supported device.\r\n- Rootless jailbreak (iOS 17+): everything works directly; no Unlock needed.\r\n\r\nInstall\r\n\r\n> Sideload the IPA with a signer that keeps the App Group entitlement (e.g. Impactor). Sideloadly strips it, which breaks every feature.\r\n\r\nCredits\r\n\r\n- [forcequitOS](https://github.com/forcequitOS) (worse_query)\r\n- [wh1te4ever](https://github.com/wh1te4ever) (darksword-kexploit-fun)\r\n- [opa334](https://github.com/opa334) (XPF/ChOma)."
+        }
+      ]
+    },
+    {
+      "name": "WorkTweaks",
+      "bundleIdentifier": "cc.forcequit.worse-query",
+      "developerName": "adnan120hz",
+      "subtitle": "MobileGestalt 系统功能增强",
+      "localizedDescription": "A MobileGestalt tweak app for iOS 18, 26 &amp; 27 — unlock your device's hidden features without a jailbreak, powered by the Worsequery & Hotd0g & BlobSwap & Splork  sandbox escape. WorkTweaks is an original app by Adnan. This repository also documents its companion signer, Signed Apps — the two apps are separate projects with separate credits and separate licenses, listed below.",
+      "iconURL": "https://raw.githubusercontent.com/gtolog/bytenbox-ipa-collections/main/icons/WorkTweaks.png",
+      "tintColor": "#007AFF",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "11.0",
+          "buildVersion": "1",
+          "date": "2026-12-23T01:55:01Z",
+          "downloadURL": "https://github.com/adnan120hz/WorkTweaks/releases/download/v11.0/WorkTweaks-1293bc8c.ipa",
+          "size": 51412194,
+          "minOSVersion": "15.0",
+          "sha256": "31891e4f892be3b5b37622fd0e824d2aa42558f3c8b06db3f8877e0ebb1c4f0f",
+          "localizedDescription": "Introducing WorkTweaks v11.0\r\n\r\nSupport ios 15 up to 27.4!\r\n- Tweaks menu now works on iOS 27.3 beta 2, beta 3, RC, official stable, and 27.4 beta 1\r\n- Tested working on iOS 27.3 official stable\r\n- iOS 27.0 up to 27.4 status is Full supported\r\n- Support information is now ordered from iOS 15 upward\r\n- iOS 15 to 18 have potential support, with the Tweaks menu locked\r\n- iOS 26 has experimental support\r\n- The unsupported iOS screen is updated to v11.0 with the current support information\r\n\r\nLocal AI\r\n- New Local AI menu, fully offline with no internet needed\r\n- 1,488 contexts about the features, what they do, how to use them, and troubleshooting\r\n- A table of suggested questions you can tap, or type your own question\r\n\r\nIcons\r\n- iOS 18 Icon Dark is fixed, Dark icons now appear\r\n- Light and Dark icon artwork is higher quality, with no border\r\n- Custom Icon Color now matches your chosen center and edge colors on the Home Screen\r\n- The Icon Color preview matches the result you get\r\n\r\nUI\r\n- Tweaks New UI is revamped to be roomier and more comfortable\r\n- Aesthetic UI is back to its original layout\r\n- Credit cards are removed from the App Data and Deploy menus, credits remain in License and Credits inside the app\r\n\r\nPosterBoard\r\n- PosterBoard now has a third install method\r\n- The Create PosterBoard preview is no longer cropped\r\n- Support up to 27.4 beta 1\r\n\r\nOther\r\n- New beta testers are credited inside the app\r\n\r\nNote:\r\nON IOS 27.3 beta 2 YOU NEED SYNC ICLOUD DRIVE AND SIRI ON! \r\n\r\nSupport me\r\nBuy Subscriptions, and like, comment, and follow my videos.\r\nThank you for all the support.\r\n\r\nUse at your own risk!\r\n"
+        },
+        {
+          "version": "10.5",
+          "buildVersion": "1",
+          "date": "2026-12-21T22:41:46Z",
+          "downloadURL": "https://github.com/adnan120hz/WorkTweaks/releases/download/v10.5/WorkTweaks-478ffd3f.ipa",
+          "size": 49675691,
+          "minOSVersion": "15.0",
+          "sha256": "195f8b40df07320893abb86a6c86a24283f7ef2ddf6a3aae1f2130521338138c",
+          "localizedDescription": "Introducing WorkTweaks v10.5\r\n\r\nSupport\r\n- iOS 15 to iOS 27.4 beta 1\r\n- PosterBoard support updated up to iOS 27.4 beta 1\r\n- Compatibility information updated for each iOS version and feature type\r\n\r\nImproved UI\r\n- New animated wave accent at the top of the background, with Half and Full options\r\n- Theme color follows your selected language automatically, and you can still change it manually\r\n- New Icon Color menu: change the center and edge colors separately, with live preview and Reset to Default Blue\r\n- New Layout and Config menu: adjust corner radius, UI shape, UI size, and spacing\r\n- Back up your layout, restore it, or reset it to normal\r\n- Export and import your UI config as a zip file\r\n- Smoother menus and clearer feature sections, including SystemFeature and Partial Restore Feature\r\n\r\nLiquid Glass\r\n- Liquid Glass now has its own menu\r\n- New interactive preview with a real beach photo background\r\n- Preview elements react to the switches, and the buttons in the preview can be tapped\r\n- Force Liquid Glass for a supported app\r\n- Detect apps without Liquid Glass and enable it for them\r\n- Global Preferences is now its own menu, with Choose Apps and All Apps\r\n\r\nNew menus and features\r\n- App Badges: view, edit, and remove app badges\r\n- Icon Apps: create custom Home Screen icons for your apps\r\n- Dialer Theme: customize the Phone dialer appearance\r\n- Wallet Card Face: customize card artwork\r\n- Demo Mode: demo display options in their own menu\r\n- Camera Features expanded to 43 switches\r\n- System Tweaks updated to 40 switches\r\n- iOS 18 Icon now has Light and Dark only, and only apps installed on your device are shown and applied\r\n\r\nBattery and system\r\n- Battery Optimizer expanded to 55 daemons for better battery saving\r\n- Daemons now clearly shows a HIGH RISK label before you open the menu\r\n- Enable Dynamic Island is available through Partial Restore, so you can bring it back after disabling it\r\n- Dynamic Island backup added\r\n\r\nDeploy Package\r\n- Import raw files, including .bin files, and turn them into a local package\r\n- Package counts in Introducing updated\r\n- More packages will be added when new ones are found\r\n- Replace & Remove Deploy Package file (expired)\r\nBackup and Cloud\r\n- Photo and video backup goes to the WorkTweaks folder in Files, with clear restore instructions\r\n- Restore your files one by one or with Select All\r\n- New WorkTweaks Cloud: back up photos and videos to Google Drive\r\n- Choose 720p, 1080p, 4K, or Original quality\r\n- After reinstalling, sign in with the same Google account to see and restore your backed-up photos and videos\r\n\r\nPlus\r\n- Unlimited Safari Tabs is now Plus\r\n- External Display, Refresh Rate, and VRR are now Plus\r\n- Force all apps to support limited resizing in Experimental is now Plus\r\n- Pro includes Plus features\r\n\r\nFixes and changes\r\n- Fixed the force close when changing language\r\n- Fixed app lists showing empty in menus that need installed apps\r\n- Tutorials updated\r\n- VPN tunnel guidance updated\r\n- Buy Certifica"
+        },
+        {
+          "version": "10.0",
+          "buildVersion": "1",
+          "date": "2026-12-15T12:28:49Z",
+          "downloadURL": "https://github.com/adnan120hz/WorkTweaks/releases/download/v10.0/WorkTweaks-1d5c9e95.ipa",
+          "size": 35191242,
+          "minOSVersion": "17.0",
+          "sha256": "720effbbb8ceee39e4d1c0323eb5306b836ff35812eba250b83394fb49e3002f",
+          "localizedDescription": "Introducing WorkTweaks v10.0\r\n\r\nNew:\r\n- Camera Features — 22 camera switches in its own menu, including the iOS 26 pill Camera layout. 17 are free, only 5 are Plus/Pro: Live histogram, Single shot on timer (no 10-burst), Dual front & rear video, Auto Smart Framing, and Personal Photographer mode. Telephoto zoom PIP and Preserve all Camera settings are free\r\n- Backup Thermal can now be shared as a file and imported back after a revoke/reinstall, so Enable Thermal can work again. The existing backup system is unchanged\r\n- Google login in the app — redeem your code on the website first, then Plus/Pro activates automatically in the app, including inside LiveContainer\r\n- Animation Speed — fully free\r\n- Disable OTA now uses a profile inside the app + guide, no Partial Restore, no HIGH RISK\r\n- Successful Apply now shows the emoji Success popup in Status Bar, SpringBoard Tweaks, SpringBoard Appearance, Animation Speed, Daemons, iOS 18 Icon Pack, Airlift, Passcode Theme, Apple Wallet Image, and Camera Features\r\n- Buy Certificate is now Rp80.000 via QRIS\r\n- WorkTweaks can now create its own Loopback file for WireGuard — Create Loopback file in the app, then in WireGuard tap + and Create from file or archive. No applejr needed anymore\r\n- Fixed Plus/Pro package downloads being rejected for users who activated with Google login — your Plus/Pro was never expired. After updating, sign in with Google once again in Get Subscriptions, then download again\r\n\r\nFree:\r\n- Status Bar and Animation Speed fully free\r\n- Custom Resolution free 3x, restore is free\r\n- Deploy Package via Normal and WorkFile free\r\n- Community: deploy packages free with no limit\r\n\r\nLimits:\r\n- Battery Optimizer: 28 daemons free, the 6 bigger-saving daemons are subscription-only (Plus 2x apply, Pro unlimited)\r\n- SpringBoard Tweaks and SpringBoard Appearance — free 3x, Plus 6x, Pro unlimited\r\n- Community: social media credit and selling Paid files require Pro\r\n\r\nThank you for all the support\r\n\r\nhttps://vt.tiktok.com/ZSpVFjnVA/\r\n\r\nUse at your own risk!\r\n"
+        },
+        {
+          "version": "9.0.1",
+          "buildVersion": "1",
+          "date": "2026-12-14T03:02:39Z",
+          "downloadURL": "https://github.com/adnan120hz/WorkTweaks/releases/download/v9.0.1/WorkTweaks-1ff0c9d9.ipa",
+          "size": 35110481,
+          "minOSVersion": "17.0",
+          "sha256": "520c358422ff361b361c80e506d6c9635d5146339c0025bb708b52bb0e9f486b",
+          "localizedDescription": "Introducing WorkTweaks v9.0.1\r\n\r\nFixed:\r\n- iOS 18 Icon Pack webclip icons showing empty\r\n- VPN tunnel detection for WireGuard loopback\r\n- Plus features staying locked after subscribing\r\n- Restore Resolution and Restore Status Bar are now free\r\n- Restore Passcode Theme back to the default keypad\r\n- App Data / Deploy WorkFile scan stops as soon as your target app is found\r\n- Animation Speed\r\n\r\nOptimized:\r\n- Status Bar is now fully free for everyone\r\n- New limits: SpringBoard Tweaks, and SpringBoard Appearance — free 3x, Plus 6x, Pro unlimited\r\n\r\nNew:\r\n- Animation Speed — make app open/close animations 2x faster or almost instant, plus Reduce Motion toggle\r\n\r\nDownload:\r\n\r\nThank you for all the support 😆"
+        },
+        {
+          "version": "9.0",
+          "buildVersion": "1",
+          "date": "2026-12-13T12:29:35Z",
+          "downloadURL": "https://github.com/adnan120hz/WorkTweaks/releases/download/v9.0/WorkTweaks-89573e29.ipa",
+          "size": 34979359,
+          "minOSVersion": "17.0",
+          "sha256": "72ced737b3d8bc5b02d253e881d36a13b1b9761fb6efc11eb3a3eaf2e72cc862",
+          "localizedDescription": "# 🔥 WorkTweaks v9.0 🔥\r\n\r\n## What's new?\r\n\r\n- **Custom Screen Resolution** — change your iPhone's canvas width & height right from the app, with presets, custom values, and restore default anytime. **The first app that can custom resolution.** Free to try 1x, Plus +3, Pro unlimited.\r\n- **Status Bar** — custom carrier name, signal bars, network label, clock text/emoji, and hide VPN / Location / Alarm / Wi-Fi / cellular and more. iOS 17–27.3 RC, powered by hotd0g.\r\n- **SpringBoard Tweaks** — show build version in the status bar, freeze the Clock second hand, Metal HUD, and Accessory developer mode.\r\n- **Daemons / Battery Optimizer** — pick which background daemons to disable, no jailbreak.\r\n- **iOS 18 Icon Pack is now FREE** — no subscription needed.\r\n- **Community Marketplace** — browse and install deploy packages and PosterBoard .tindes made by the community, or publish your own repository.\r\n- **Deploy packages moved online** — the app is now much smaller (around 35 MB) and downloads only the package you install.\r\n- **Full subtype list** — iPhone 11 up to 18 Pro Max and Duo.\r\n- **20 languages**, with a System Language option that follows your iPhone.\r\n- **App Data / Deploy scan** — no time limit anymore, with live progress, and Deploy stops scanning as soon as your target app is found.\r\n- **Disable Liquid Glass** — now also turns the bottom tab bar solid.\r\n- **Buy A Certificate** — new menu in the app. Certificate replies within 1–2 days. 60rb rupiah\r\n- App Data ios 17.0 up to 27.3 rc\r\n- SpringBoard Appearance Passcode Theme ios 17.0 up to 27.3 rc\r\n- Fixed Vpn Tunnel Install wireguard on applejr.net\r\n\r\n## ⭐ Plus & Pro\r\n\r\n- Plus Rp5.000 · Pro Rp10.000\r\n- Subscribe: https://worktweaks-subscription.vercel.app\r\n- Custom Resolution: free 1x, Plus +3, Pro unlimited.\r\n\r\n## 🔗 Links\r\n\r\n- TikTok: https://vt.tiktok.com/ZSGkCoUDy/\r\n- Subscription: https://worktweaks-subscription.vercel.app\r\n- Comunity Deploy Package : https://worktweaks-subscription.vercel.app/community\r\nNOTE: SYNC ICLOUD DRIVE!!\r\nthanks ls nguyen information 😄\r\n\r\nThank you for all the support 🥹 Sorry for any bugs — please report them with your Log so they can be fixed fast."
+        },
+        {
+          "version": "8.0",
+          "buildVersion": "1",
+          "date": "2026-12-11T22:51:20Z",
+          "downloadURL": "https://github.com/adnan120hz/WorkTweaks/releases/download/v8.0.1/WorkTweaks-unsigned.ipa",
+          "size": 139790566,
+          "minOSVersion": "17.0",
+          "sha256": "81ff548949e7363ce27101b9dfab11caa6037c98c448d6bc025d1ab63435944c",
+          "localizedDescription": "WorkTweaks v8.0.1 🎉\r\n\r\nWhat's new in v8.0.1:\r\n🎥 VPN tutorial with video — new Guide D in Tutorials: setting up the WireGuard Loopback tunnel step by step, with the tutorial video built into the app so it plays offline.\r\n📶 The Loopback tunnel is what WorkTweaks uses for pairing, Airlift and partial restore — Vpn Use Wireguard & Local Dev Vpn applejr.net\r\n\r\nFixed in v8.0.1:\r\n🗂️ App Data on iOS 17.0 – iOS 27.3 beta 1 — the scan now shows real app bundle names instead of bare UUIDs, so Deploy finds its target container again. (On iOS 27.0.1 this already worked.)\r\n\r\niOS support: iOS 17.0 – iOS 27.3 beta 1 fully supported. iOS 27.3 beta 2/3/RC: partial restore only.\r\n\r\nUse at your own risk! ⚠️\r\nUSE LOCAL DEV VPN WAITING V9"
+        },
+        {
+          "version": "8.0",
+          "buildVersion": "1",
+          "date": "2026-12-11T13:25:23Z",
+          "downloadURL": "https://github.com/adnan120hz/WorkTweaks/releases/download/v8.0/WorkTweaks-unsigned.ipa",
+          "size": 133967257,
+          "minOSVersion": "17.0",
+          "sha256": "ed39fc458d35cfc17be6447e975d919d616c3e26d53985f897253800afee1350",
+          "localizedDescription": "WorkTweaks v8.0 🎉\r\n\r\nWhat's new in v8.0:\r\n\r\n⚙️ New partial restore engine\r\nDisable/Enable Thermal, Disable OTA, iOS 18 Icon, and Disable Dynamic Island now run on the new engine — tested directly on iPhone iOS 27.\r\n\r\n📦 3 repos inside the app\r\nRepository adnan.120hz stays free — 24 packages. Plus and Pro have their own repos in the Sandbox menu, locked to their tier.\r\n\r\n📲 Easier package install\r\nPick a package in Repository, tap Install, and you're taken straight to App Data to Apply.\r\n\r\n🌍 20 languages\r\nIndonesian, English, Chinese, Vietnamese, Russian, Arabic, Brazilian Portuguese, Spanish, French, European — plus Malaysia, Brunei, Singapore, Iran, Romania, Pakistan, Hong Kong, Papua New Guinea, Nigeria, and North Korea. system language (default)\r\n\r\n🎨 3 UI styles\r\nPick your style in Sandbox → Tweaks: New UI (v8.0), Aesthetic UI (v7.0), or Simple UI (v1.0) — with improved UI and smoother animations.\r\n\r\n🔊 New sound effects\r\n\r\n🖼️ Create with CA Playground\r\nDesign and preview your own wallpaper in the app.\r\n\r\n📱 Custom Model Number\r\nType your own model number, plus tap sounds on the Tweaks tiles.\r\n\r\n💾 Save to Files fixed\r\nExporting packages to Files now works properly.\r\n\r\n🔋 Battery & Thermal info\r\nBattery and thermal readings now work on device.\r\n\r\n🔧 Jetsam fixed\r\n\r\n🤖 Siri AI fixed\r\n\r\n🗂️ App Data Fixed. ios 27.0 up to 27.3 beta 1\r\n\r\n📶 App Data on more iOS versions\r\nApp Data names now work on iOS 17.0 – 27.3 beta 1, not just 27.0.1.\r\n\r\n💳 Subscriptions Plus & Pro\r\nPlus — Rp 5.000 (~$0.27)\r\n• 10× Deploy Package via Airlift\r\n• 20× Deploy Package via normal\r\n• 3× Disable Thermal\r\n• 3× iOS 18 Icon\r\n• Plus-only repo — 28 Deploy packages\r\n\r\nPro — Rp 10.000 (~$0.54)\r\n• Unlimited everything\r\n• Pro-only repo — 50 Deploy packages\r\n\r\nPay manually via QRIS, verification code sent within max 1×24 hours.\r\n\r\niOS 17.0 – 27.3 beta 1 fully supported. iOS 27.3 beta 2/3/RC: partial restore only.\r\n\r\nhttps://vt.tiktok.com/ZSpVFjnVA/\r\n\r\nUse at your own risk! ⚠️"
+        },
+        {
+          "version": "7.0",
+          "buildVersion": "1",
+          "date": "2026-11-27T10:25:27Z",
+          "downloadURL": "https://github.com/adnan120hz/WorkTweaks/releases/download/v7.0/WorkTweaks-unsigned.44.ipa",
+          "size": 85207333,
+          "minOSVersion": "26.0",
+          "sha256": "e7820976b084467bc23b4c9f6590ad8618f147b38e8bf33ddfc2fe7d357325a7",
+          "localizedDescription": "WorkTweaks v7.0 🤩\r\nWhat's new?\r\n- Redesigned 4-page first-install onboarding (intro, Terms & Conditions in English, features, license & credits) — with Tweaky, the WorkTweaks mascot, in the corners.\r\n- Siri AI manual path: MobileGestalt.plist viewer + text editor with Jump to Siri line — replace the whole line, no byte/base64 jargon.\r\n- Save Vault + largest-file scanner.\r\n- Battery & Thermal and Jetsam & Crash pages.\r\n- Wi-Fi File Sharing, Voice Memos & AI Cache, SQLite/plist editor, profile viewer.\r\n- Adnan.120hz Repository: 41 3105 packages as Deploy packages.\r\n- 9 UI languages (English US default, Indonesian, Vietnamese, Russian, Chinese, Arabic, Brazilian Portuguese, Spanish, French) with per-language themes + app icons; CacheExtra stays English.\r\n- Custom Region Model restored: type the sales-region suffix, e.g. PA/A — Model Number verified MPUA3LL/A → MPUA3PA/A on device.\r\n- iPadOS Mode via the file-based Nugget locator.\r\n- Large Text layout fix; onboarding page 2 now uses custom blue icons.\r\n\r\nWhat changed / removed\r\n- Status Bar + SpringBoard tweaks removed.\r\n- Install IPA on Container removed.\r\n\r\nKnown limitations\r\n- Battery & Thermal and Jetsam & Crash are BLOCKED on iOS 27.0.1 — the powerlog/diagnostic paths don't exist there (fallback chain exhausted, -255 ENOENT).\r\n- Internal Features blocked — CacheData returns 0 on 27.0.1, no file-based method exists.\r\n- Disable Thermal is NOT shipped — no MobileGestalt key exists for it.\r\n- The Siri method only makes the waitlist appear — it does NOT fix Siri stuck on \"Adding support…\" with models already downloaded.\r\n- PosterBoard blocked on iOS 27.3 beta 2+ — the worse_query escape is patched there (alive 27.0–27.2.1 + 27.3 beta 1).\r\n\r\nInstall the unsigned IPA with iLoader, SideInstaller, Feather, or LiveContainer.\r\n\r\nUSE AT YOU OWN RISK!!"
+        },
+        {
+          "version": "6.1",
+          "buildVersion": "1",
+          "date": "2026-11-22T15:46:34Z",
+          "downloadURL": "https://github.com/adnan120hz/WorkTweaks/releases/download/v6.1/WorkTweaks-unsigned.ipa",
+          "size": 13254004,
+          "minOSVersion": "26.0",
+          "sha256": "7c571d1b4da372bd1655241fb6306a217cbdc84ae1333bb13aefd2873897127e",
+          "localizedDescription": "WorkTweaks v6.1 — built on the restored v5.2.1 base.\r\n\r\nWhat's new\r\n- Custom Region Model is back (from v5.3): type the sales-region suffix, e.g. PA/A, under Custom Device Name — the Model Number changes on device.\r\n- Siri AI Cache Patch now finds its slot on all iOS versions: the pattern scan checks every byte offset.\r\n- Get Pairing File: pair on-device (iOS 27, Pair This iPhone with a 6-digit PIN) or import a pairing file manually ios 18/26/27 (.plist).\r\n- Airlift: flash Passcode Themes and Wallet Cards over the pairing + Local Dev VPN transport.\r\n- All data changed: a history of everything ever applied.\r\n- Subtype picker: iPhone X Gestures (no longer hidden on Face ID phones) and iPhone SE.\r\n- iOS support: iOS 18 and iOS 26 are partially supported (App Data + Airlift only); iOS 27 is fully supported. Full 47-build list in the README.\r\n- Install via LiveContainer is no longer supported — use iLoader, SideInstaller, Feather (no developer cert), or Signed Apps.\r\n\r\nInstall the unsigned IPA with iLoader, SideInstaller, Feather (no developer cert), or Signed Apps. (provisioning must include the App Group under your team).\r\n\r\nUse at your own risk! \r\nIf siri ai patch doesn't work you can ignore it. because it's optional IF SIRI AI PATCH DOESN’T WORK YOU CAN IGNORE IT. BECAUSE IT’S OPTIONAL!"
+        },
+        {
+          "version": "5.1",
+          "buildVersion": "1",
+          "date": "2026-11-14T16:12:01Z",
+          "downloadURL": "https://raw.githubusercontent.com/gtolog/bytenbox-ipa-collections/main/ipas/WorkTweaks/v5.2.1.ipa",
+          "size": 9816912,
+          "minOSVersion": "26.0",
+          "sha256": "3dac8f4f7a60bc0105e6bdd758745edea5a0874c045d08d2011a694177cfc923",
+          "localizedDescription": "## What's new in v5.2.1\n\n**Siri AI Cache Patch (v4.3)**\n- A new \"Siri AI Cache Patch\" toggle in the Apple Intelligence section. It does the published Filza line-104 edit inside the app: one byte in the MobileGestalt cache data is flipped so the Siri AI setup can start.\n- New Guide C — Turn On New Siri AI (in Tutorials): turn on Apple Intelligence + Siri AI Cache Patch, set Spoofing to iPhone 17 Pro, turn on the Charge Limit Menu toggle, Apply, respring, then restart — Join Waitlist should appear in Settings > Apple Intelligence & Siri.\n- Honest limit: this only makes the waitlist appear. The Siri AI model may still refuse to download — that part is not solved yet.\n\n**Deploy & Package Builder, rebuilt (v5.0)**\n- The builder now exports one .zip file — Export ZIP, then save it in Files.\n- The builder imports .zip and .plist files. A picked .zip is unpacked into payloads instead of being stored as one opaque file.\n- Deploy imports the builder's .zip, finds the target app by itself (no location picking), then Apply.\n- Target resolution is hardened: exact match, unique team-suffixed match, then direct enumeration of the Application containers.\n\n**Fix Status Bar! guide (v5.1)**\n- Next to the On line of the Dynamic Island card: \"Fix Status Bar!\" opens an English guide — use the iPhone 16 Pro subtype, then Settings > Appearance > Display Zoom > Large Text, go Back, and set Text Size to Small (optional).\n\n**New Dynamic Island subtypes (v5.1, v5.2)**\n- iPhone 18 Pro, iPhone 18 Pro Max, iPhone Duo, and now iPhone 17 Pro / iPhone 17 Pro Max. The app remembers the subtype you applied, so a shared value (18 Pro = 16 Pro, 17 Pro = 16 Pro) no longer reverts to iPhone 16 Pro after reload.\n- Spoofing adds iPhone Duo (iPhone19,4, iOS 27.3+).\n\n**Sounds & landscape (v5.1, v5.1.1)**\n- Soft tap and swipe sounds on menus, features, tab switches, and every toggle. A Sound Effects on/off switch in Sandbox (respects the silent switch).\n- Section switches animate smoothly.\n- Landscape is supported when orientation lock is off.\n\n**Fix Apple Intelligence Here! guide (v5.2.1)**\n- Next to the On line of the Apple Intelligence card: an English guide with the steps that fix a stuck \"Adding support for Siri is in progress\" state — re-download English (US) in the Translate app, switch the region from United States to another country and back, turn off Low Power Mode, and use Wi-Fi while charging.\n\n**Install**\n- Install the unsigned IPA with Signed Apps / iLoader, or in LiveContainer (App Group is read from the running process).\n- Use at your own risk."
+        }
+      ]
+    },
+    {
+      "name": "Spotube",
+      "bundleIdentifier": "org.spotube.spotube.Spotube",
+      "developerName": "team-spotube",
+      "subtitle": "开源跨平台音乐播放器",
+      "localizedDescription": "A cross-platform extensible open-source music streaming platform. Bring your own music metadata/playlist/audio-source with plugins created by community or by yourself. A small step towards the decentralized music streaming era!",
+      "iconURL": "https://raw.githubusercontent.com/gtolog/bytenbox-ipa-collections/main/icons/Spotube.png",
+      "tintColor": "#007AFF",
+      "category": "music",
+      "versions": [
+        {
+          "version": "1.0",
+          "buildVersion": "1",
+          "date": "2026-12-25T16:44:32Z",
+          "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v6.3.0/Spotube-ios.ipa",
+          "size": 49096748,
+          "minOSVersion": "15.0",
+          "sha256": "d29ae30ff4cbb7953b2b8c9a6605fe22e3bb99b33569978e8d685d38dffc47cd",
+          "localizedDescription": "### Features\r\n\r\n- **plugin**: Add WebView-based plugin configuration API and UI\r\n- **lyrics**: Animated word-synced lyrics view and syllable timing in the plugin API\r\n- **player**: Show animated lyrics in the expanded-player preview card\r\n- **playback**: Add match scoring guardrails, cross-script parallel ISRC & album-art dHash tiebreaker\r\n- **ios**: Implement CoreGraphics album-art dHash decoder for platform parity\r\n- **playback**: Lazy AddToQueue/PlayNext chaining and remote-control scroll paging\r\n- **desktop**: Replace vlcj with Rust audio engine\r\n- **desktop**: Replace vlcj with Rust audio engine\r\n- Cross-platform network connectivity monitor and automatic playback recovery ([#3350](https://github.com/team-spotube/spotube/issues/3350))\r\n- Cache DASH and HLS tracks while they play\r\n- Play and measure MPEG-TS on desktop\r\n- Have the next DASH or HLS track cached and measured before it plays\r\n- Add local logs, crash reports and GitHub issue reporting\r\n\r\n### Bug Fixes\r\n\r\n- **ios**: Replace JVM-only MutableMap.putIfAbsent in RealNewPipeAudioAPI\r\n- **plugin**: Harden plugin id derivation, update identity checks, and HTTP logging\r\n- **desktop**: Pin Rust 1.99.1, fix light titlebar controls, and bundle VLC equalizer plugin\r\n- **desktop**: Reduce GPU memory from Skiko cache and coverflow layers\r\n- **desktop**: Scale GPU cache limit with display size\r\n- **desktop**: Make first play reliable and use native PulseAudio output on Linux\r\n- **desktop**: Address rust audio engine review findings\r\n- **desktop**: Stop idle memory growth from audio polling\r\n- **desktop**: Address audio engine source and retry review findings\r\n- **desktop**: Use low-latency PulseAudio buffer for responsive controls\r\n- **desktop**: Resolve audio engine, streaming, and player review issues\r\n- Resolve 6.2.0 bug triage batch (desktop clipboard, audio, Media3, queue & UI) ([#3349](https://github.com/team-spotube/spotube/issues/3349))\r\n- Play DASH and HLS streams on every platform\r\n- Address DASH review findings\r\n- Encode track ids in proxy urls\r\n- Keep track ids from breaking proxied manifests\r\n- Address segment cache review findings\r\n- Address HLS and WebM review findings\r\n- Load lazy queue batches one at a time ([#3364](https://github.com/team-spotube/spotube/issues/3364))\r\n- Keep a queue started right after launch ([#3365](https://github.com/team-spotube/spotube/issues/3365))\r\n- Hide the sidebar scrollbar when the menu fits ([#3366](https://github.com/team-spotube/spotube/issues/3366))\r\n- Never start a paused queue on Android ([#3367](https://github.com/team-spotube/spotube/issues/3367))\r\n- **android**: Request ACCESS_LOCAL_NETWORK for remote control on Android 17 ([#3352](https://github.com/team-spotube/spotube/issues/3352))\r\n- Keep log redaction fast on iOS\r\n- **ios**: Make the crash report subscriber a class so the app builds\r\n- **test**: Fix JS, JVM, and iOS CI test failures\r\n- **plugin**: Fall back to GitHub web latest release when API rate-limited\r\n- **flatpak**: Sync fork in "
+        },
+        {
+          "version": "1.0",
+          "buildVersion": "1",
+          "date": "2026-12-08T03:28:41Z",
+          "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v6.2.0/Spotube-ios.ipa",
+          "size": 47659467,
+          "minOSVersion": "15.0",
+          "sha256": "a91e8c7bfbf1b9d6783829a765830a35eb74d35443c513d3f7e012729554089b",
+          "localizedDescription": "# **Spotube 6.2.0 is out** 🎧\r\n\r\n## Highlights\r\n\r\n🎚 **Crossfade**: blend tracks into each other (2–12 s). Off by default, under Settings › Playback.\r\n⚡ **Smart transitions**: skips silence between tracks, follows a track's own fade-out and plays albums without gaps. On by default.\r\n🔊 **Loudness normalization**: Quiet, Normal or Loud, so tracks play at a similar volume. Off by default.\r\n🎛 **10-band equalizer** with presets, the same on every platform\r\n🔈 **Audio output picker**: choose where the sound goes, with a separate EQ curve per output\r\n📤 **Playlist import/export**: M3U8, JSPF and CSV\r\n🔌 **Plugins**: a guided first-run tutorial, plus a WebSocket API for plugin developers\r\n\r\n### Features\r\n\r\n- Context menus, queue actions, alternative track search, scroll/sheet/download fixes\r\n- **playlist**: Single & bulk playlist import/export (M3U8, JSPF, CSV) ([#3288](https://github.com/team-spotube/spotube/issues/3288))\r\n- **player**: 10-band equalizer on all platforms ([#3289](https://github.com/team-spotube/spotube/issues/3289))\r\n- **player**: Crossfade between tracks on all platforms ([#3291](https://github.com/team-spotube/spotube/issues/3291))\r\n- **player**: Smart transitions, loudness normalization and audio output switching ([#3295](https://github.com/team-spotube/spotube/issues/3295))\r\n- **github**: Add support for fetching custom social preview images from GitHub repositories\r\n- **audio**: Add support for accessing current audio route in iOS\r\n- **welcome**: Add Appearance tab to onboarding\r\n- **plugin**: Add first-run guided plugin tutorial and unify install dialog\r\n- **plugin**: Add WebSocketAPI and Spotr WebSocket client ([#3300](https://github.com/team-spotube/spotube/issues/3300))\r\n- **normalization**: Enhance loudness normalization with smooth gain ramping and improved fallback logic\r\n- **flatpak**: Update release asset fetching to use GitHub API with new tag pattern\r\n\r\n### Bug Fixes\r\n\r\n- Resolve pending v6 Compose Multiplatform bugs\r\n- Resolve Jam button visibility and WebView JS bridge bugs\r\n- **local-tracks**: Fix search filtering inside folders and at root\r\n- **player**: Use Iconsax icons and open audio output menu above player bar\r\n\r\n**Release Notes**: https://spotube.org/blog/release-note-v6.2.0\r\n**Full Changelog**: https://github.com/team-spotube/spotube/compare/v6.1.0...v6.2.0"
+        },
+        {
+          "version": "1.0",
+          "buildVersion": "1",
+          "date": "2026-12-01T08:58:44Z",
+          "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v6.1.0/Spotube-ios.ipa",
+          "size": 46848748,
+          "minOSVersion": "18.2",
+          "sha256": "922c996d749a07a9d8c2e7712099e69a1f060462fe4934b80fa9ec698f0fa850",
+          "localizedDescription": "# 🎉 Spotube 6.1.0 is here!\r\n\r\n### Features\r\n\r\n- **homebrew**: Add Homebrew support for Spotube with Apple silicon DMG\r\n- **publishing**: Enhance packaging version handling for releases and improve tag management\r\n- **macos**: Add Intel mac DMG build\r\n- **player**: Add copy button for the matched track URL in track details\r\n- **shortcuts**: Add in-app keyboard shortcuts\r\n- **theming**: Installable JSON theme packages with fonts, icons and full brush control\r\n- **theming**: Add the built-in Modern theme and warn about unknown theme properties\r\n- **theming**: Flat Modern hover/dock/dropdown/dialog, Lucide icons, global interaction style\r\n- **settings**: Themes are their own page on compact screens\r\n- **theming**: Theme parameters, user-adjustable settings a theme offers\r\n- **themes**: Millennium is one theme with an accent choice\r\n- **theming**: Themes can paint an app-wide background\r\n- **theming**: Icon packs restyle every icon\r\n- **theming**: Semver theme schema, JSON Schema and a GitHub topic link\r\n- **themes**: Icon packs from PNGs (schema 1.1.0), so any icon library works\r\n- **themes**: Discover themes on GitHub, update checks; Appearance page on compact screens\r\n- **themes**: Cleaner Appearance page\r\n- **themes**: Check the selected theme for updates automatically; bigger install button\r\n- **themes**: Theme the app's own components (schema 1.3.0)\r\n- **theme-discovery**: Implement GitHub rate limiting handling and add tests\r\n- **library**: Local playlists, albums and artists for on-device tracks\r\n- **plugin**: Expose NewPipe host API\r\n- **library**: Add local music file explorer\r\n- **theme**: Themable panel and bevel fills (schema 1.4.0)\r\n- **network**: Shared GitHubClient with persistent cache and rate limiting\r\n\r\n### Bug Fixes\r\n\r\n- **flatpak**: Enhance tray icon and media key support, add Discord Rich Presence integration\r\n- **remote**: Pick a reachable IPv4 address for discovered devices\r\n- **settings**: Theme rows react to hover, press and selection\r\n- **nav**: Register every route for state saving\r\n- **i18n**: Stop showing backslashes before quotes\r\n- **library**: Align local collections with shared collection layout\r\n- **library**: Align source filter with toolbar search field\r\n- **library**: Harden local file browser actions and indexing\r\n- **ios**: Compile local music browser on Kotlin/Native\r\n- Update website URL from spotube.cc to spotube.org across various files\r\n- **plugin**: Treat only major plugin API bumps as breaking\r\n\r\n**Full Changelog**: https://github.com/team-spotube/spotube/compare/v6.0.0...v6.1.0"
+        },
+        {
+          "version": "1.0",
+          "buildVersion": "1",
+          "date": "2026-11-10T03:40:12Z",
+          "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v6.0.0/Spotube-ios.ipa",
+          "size": 45020424,
+          "minOSVersion": "18.2",
+          "sha256": "801f3039bab4d09c9ff290d52a495c37aa6707e74bf3d27d22d4b5fcd85fe5fe",
+          "localizedDescription": "## Spotube V6 is here 🎉🚀\r\n\r\n### 🔥Highlights\r\n\r\n- Migration from Flutter to Compose Multiplatform, [learn why we did it](https://spotube.cc/blog/compose-multiplatform-migration/)\r\n- UI redesign, introducing [Millennium](https://github.com/team-spotube/millennium/) UI. 2000s look and feel with 2026's modernity\r\n- Jam sessions, play music with friends and family in sync. Runs on a new dedicated room server, with host-only controls and device bans to keep rooms safe\r\n- Full Android Auto integration. Browse, Library, Search all are there now, not just queue\r\n- iOS now plays audio through VLC, so every streaming format works, and keeps playing in the background\r\n- Migration from hetu_script to Kotlin for plugin development. Powered by [Zipline by Cashapp](https://github.com/cashapp/zipline/)\r\n- More extensibility, plugin support for Lyrics provider and Scrobbling providers\r\n- Redesigned plugin manager. Plugin login pages can only reach cookies and scripts of the domains they declare\r\n- Native Android APK, with reduced apk size, performance improvements and more native android integrations.\r\n- Relicensed from BSD-4-Clause to AGPL-3.0-or-later for a more Open Source friendly licensing. And for preventing distribution of closed source and maliciously modified Spotube.\r\n\r\n### 💫 Features\r\n\r\n- Migration to Compose Multiplatform\r\n- Add ChipTab component and refactor SearchScreen to use it\r\n- Add AutocompleteTextField component and integrate it into SearchScreen\r\n- Enhance AutocompleteTextField with focus management and dropdown behavior\r\n- Enhance AppSidebar with improved button interactions and visual feedback\r\n- Implement endless playback recommendations in DeviceAudioPlayerQueue\r\n- Add GhostIconButton component and enhance button interactions in TrackList\r\n- Replace IconButton with GhostIconButton in AppExpandedPlayer and AppLargePlayer for improved visual consistency\r\n- Replace IconButton with GhostIconButton in PlayerQueueContent and PlayableCard for visual consistency\r\n- Enhance UI components with LocalBaseUITheme for consistent styling and improved interactions\r\n- Enhance button styles and interactions in Buttons and Theme components for improved UI consistency\r\n- Simplify highlight implementation in UI components for improved readability and maintainability\r\n- Add genre selection and tabs to HomeScreen for improved content navigation\r\n- Implement artist overview screen with loading, error handling, and pagination for albums, related artists, and featured playlists\r\n- Add genre and featured browsing capabilities to MediaBrowseHelper\r\n- Implement playlist creation and editing functionality with UI components\r\n- Add 'Add to Playlist' functionality with UI components and dialogs\r\n- Add Toggle component and update UI to use it in place of Switch\r\n- Implement settings section cards for updates, desktop, language, caching, and plugins\r\n- Update icons in settings sections to use Iconsax library for improved UI consistency\r\n- Replace FeatherIcons with Iconsax "
+        },
+        {
+          "version": "1.0",
+          "buildVersion": "1",
+          "date": "2026-10-30T12:01:45Z",
+          "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v6.0.0-beta.0/Spotube-ios.ipa",
+          "size": 45020187,
+          "minOSVersion": "18.2",
+          "sha256": "b97fad129ef0812d46c7f5b530a583f283ae3285bf05b2817dec73b1b29a7703",
+          "localizedDescription": "## Spotube V6 Beta is here 🎉🚀\n\n### 🔥Highlights\n\n- Migration from Flutter to Compose Multiplatform, [learn why we did it](https://spotube.cc/blog/compose-multiplatform-migration/)\n- UI redesign, introducing [Millennium](https://github.com/team-spotube/millennium/) UI. 2000s look and feel with 2026's modernity\n- Jam session integration, play music with friends and family\n- Full Android Auto integration. Browse, Library, Search all are there now, not just queue\n- Migration from hetu_script to Kotlin for plugin development. Powered by [Zipline by Cashapp](https://github.com/cashapp/zipline/)\n- More extensibility, plugin support for Lyrics provider and Scrobbling providers\n- Native Android APK, with reduced apk size, performance improvements and more native android integrations.\n- Relicensed from BSD-4-Clause to AGPL-3.0-or-later for a more Open Source friendly licensing. And for preventing distribution of closed source and maliciously modified Spotube.\n\n### 💫 Features\n\n- Migration to Compose Multiplatform\n- Add ChipTab component and refactor SearchScreen to use it\n- Add AutocompleteTextField component and integrate it into SearchScreen\n- Enhance AutocompleteTextField with focus management and dropdown behavior\n- Enhance AppSidebar with improved button interactions and visual feedback\n- Implement endless playback recommendations in DeviceAudioPlayerQueue\n- Add GhostIconButton component and enhance button interactions in TrackList\n- Replace IconButton with GhostIconButton in AppExpandedPlayer and AppLargePlayer for improved visual consistency\n- Replace IconButton with GhostIconButton in PlayerQueueContent and PlayableCard for visual consistency\n- Enhance UI components with LocalBaseUITheme for consistent styling and improved interactions\n- Enhance button styles and interactions in Buttons and Theme components for improved UI consistency\n- Simplify highlight implementation in UI components for improved readability and maintainability\n- Add genre selection and tabs to HomeScreen for improved content navigation\n- Implement artist overview screen with loading, error handling, and pagination for albums, related artists, and featured playlists\n- Add genre and featured browsing capabilities to MediaBrowseHelper\n- Implement playlist creation and editing functionality with UI components\n- Add 'Add to Playlist' functionality with UI components and dialogs\n- Add Toggle component and update UI to use it in place of Switch\n- Implement settings section cards for updates, desktop, language, caching, and plugins\n- Update icons in settings sections to use Iconsax library for improved UI consistency\n- Replace FeatherIcons with Iconsax in PluginCard and PluginPermissionsDialog for improved UI consistency\n- Refactor PluginPermissionsDialog to use custom UI components for improved consistency and readability\n- Enhance UI with shared element transitions and improve state management in album and playlist screens\n- Integrate Uniffi for audio metadata reading and writing with "
+        },
+        {
+          "version": "5.1.2",
+          "buildVersion": "45",
+          "date": "2026-06-05T05:10:18Z",
+          "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v5.1.2/Spotube-iOS.ipa",
+          "size": 34853093,
+          "minOSVersion": "14.0",
+          "sha256": "9ec07f5ff1302567075b3c02cb3a4baac5fa475a65f71a3878f2d78744ba7bc0",
+          "localizedDescription": "### Bug Fixes\r\n\r\n- **newpipe**: Fallback to muxed streams if no audio stream is available\r\n- Dismiss search dropdown and keyboard on submission\r\n- Custom image helper null exception\r\n\r\n**Full Changelog**: https://github.com/KRTirtho/spotube/compare/v5.1.1...v5.1.2"
+        },
+        {
+          "version": "5.1.1",
+          "buildVersion": "44",
+          "date": "2026-02-24T13:15:09Z",
+          "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v5.1.1/Spotube-iOS.ipa",
+          "size": 34926819,
+          "minOSVersion": "14.0",
+          "sha256": "34917e2c0dfbecef304943483f465b83ec97e194c562adf6241347a8a22229a3",
+          "localizedDescription": "## v5.1.1\r\n\r\n### Bug Fixes\r\n\r\n- Upgrade NewPipeExtractor to latest version fixing playback issue\r\n- Lyrics not working\r\n\r\n\r\n## What's Changed\r\n* chore: replace windows app icon by a higher resolution by @TobseF in https://github.com/KRTirtho/spotube/pull/2838\r\n\r\n## New Contributors\r\n* @TobseF made their first contribution in https://github.com/KRTirtho/spotube/pull/2838\r\n\r\n**Full Changelog**: https://github.com/KRTirtho/spotube/compare/v5.1.0...v5.1.1"
+        },
+        {
+          "version": "5.1.0",
+          "buildVersion": "43",
+          "date": "2025-11-14T11:10:30Z",
+          "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v5.1.0/Spotube-iOS.ipa",
+          "size": 34982347,
+          "minOSVersion": "14.0",
+          "sha256": "64610ac667c5478c6d0adc2ebf18f779388242a0df1f9a17eb6c48e4d97bb5c5",
+          "localizedDescription": "## Highlights\r\n\r\n- New Audio-Source plugins. Ability to add custom audio source created by community aside from official supported sources like YT, Piped etc.\r\n- NewPipe support for Desktop platforms\r\n- Single connection streaming instead of chunked streaming\r\n- Improved download manager with faster download speed, thanks to parallel chunked downloading\r\n- Queue batch operations support\r\n\r\n### Features\r\n\r\n- Show plugin source and set the only plugin as default if no plugin is there\r\n- **playback**: Add dab music source\r\n- **playback**: Add uncompressed flac playback support\r\n- Add plugin audio source models and api service\r\n- **plugins**: Filter plugins by abilities in plugins page and show abilities as badge\r\n- Add setting default audio source support\r\n- Move away from track source query and preferences audio quality and codec\r\n- Add NewPipe support for desktop platforms\r\n- Add default plugin loading capability\r\n- **queue**: Add multi-select and bulk actions to queue ([#2839](https://github.com/KRTirtho/spotube/issues/2839))\r\n- **android**: Add 16KB page size support\r\n\r\n### Bug Fixes\r\n\r\n- Change plugin download directory to application support\r\n- **playback**: Play next not working\r\n- Downloaded tracks are not tagged with metadata\r\n- Download not working in different devices and slow\r\n- **playback**: Use stream instead of chunked serving of audio bytes\r\n\r\n## New Contributors\r\n* @Rahul-Sahani04 made their first contribution in https://github.com/KRTirtho/spotube/pull/2839\r\n\r\n**Full Changelog**: https://github.com/KRTirtho/spotube/compare/v5.0.0...v5.1.0"
+        },
+        {
+          "version": "5.0.0",
+          "buildVersion": "42",
+          "date": "2025-09-11T18:12:45Z",
+          "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v5.0.0/Spotube-iOS.ipa",
+          "size": 34486552,
+          "minOSVersion": "14.0",
+          "sha256": "bda659bc48187147337c943352a27533ca01396ce383fb4fe3a8227e035008c3",
+          "localizedDescription": "Thanks for supporting Spotube. The app was in a non-working state for a long time due to legal and other issues.\r\nWell, I am happy to report that your Spotube is officially back. Now, even more customizable and community-driven.\r\nI hope users of Spotube will finally be enjoying using Spotube.\r\n\r\n## Highlights\r\n\r\n- Support for any music metadata service through plugins.\r\n- Musicbrainz + Listenbrainz official plugin for music metadata.\r\n- Listenbrainz scrobbling support (through plugin)\r\n- Documentation for using and developing your own plugins: https://spotube.krtirtho.dev/docs\r\n- Playback improvements including reduction of skipping issue and HLS support\r\n- Performance improvements:\r\n  - Efficient image handling\r\n  - UI refactors geared towards performance benefits\r\n  - Offloading of heavy operations like track source search to secondary thread (Isolate)\r\n\r\n### Features\r\n\r\n- Add ISRC track search for YouTube ([#2594](https://github.com/KRTirtho/spotube/issues/2594))\r\n- Add new icons #2676 by @alexio-dev ([#2678](https://github.com/KRTirtho/spotube/issues/2678))\r\n- Add connect confirmation dialog\r\n- Add metadata api service and models\r\n- **metadata-plugin**: Add pagination support, feed and playlist CRUD endpoints\r\n- **metadata-plugin**: Add local storage api\r\n- Add webview, totp and setInterval apis for plugins\r\n- Enhance local storage and webview APIs with improved error handling and resource management\r\n- **metadata_plugin**: Add logout method\r\n- Update plugin configuration with more fields\r\n- Implement metadata plugins based on hetu\r\n- Update models to match hetu_spotube_plugin signature\r\n- Add user endpoint calls in metadata and paginated async notifiers\r\n- Add playlist endpoint and providers\r\n- Add albums metadata endpoint and provider\r\n- Add artist and album providers\r\n- Add track endpoint for metadata service\r\n- Remove green corp names formally\r\n- **metadata**: Add plugin form\r\n- Add support for entity specific search\r\n- Enhance image handling\r\n- Add support for automatic plugin repository from github and codeberg\r\n- Use isolate for youtube_explode engine\r\n- Add repository and plugin API version fields to metadata plugins\r\n- Update new pipe version\r\n- **metadata**: Add plugin update checker and dialog for available updates\r\n- Optimize track options and related artists\r\n- Add plugin scrobbling support and support button\r\n- Add ErrorBox and NoDefaultMetadataPlugin components\r\n\r\n### Bug Fixes\r\n\r\n- Calling /track/:streamId endpoint causes active sourced track to be anything\r\n- **mobile**: Dialogs in bottom sheet are not opening\r\n- Default accent color is orange but it shows blue in settings\r\n- Artist images are not loading up\r\n- CVE: Remote path traversal through websocket when devices are on same network\r\n- Endless playback not working\r\n- **android**: NewPipe invalid search content filters\r\n- Make YoutubeExplode engine faster\r\n- Create and delete playlist not working\r\n- Local track not working and images of local not showing up\r\n- Local playb"
+        },
+        {
+          "version": "4.0.2",
+          "buildVersion": "41",
+          "date": "2025-03-16T18:24:11Z",
+          "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v4.0.2/Spotube-iOS.ipa",
+          "size": 38528926,
+          "minOSVersion": "14.0",
+          "sha256": "47f593b81410c194aab7ba5ab93ece85622545a3e8dbe9472eb0f037b27ed380",
+          "localizedDescription": "## Highlights\r\n\r\n- Fixes the empty home screen and \"Something went wrong\" bug\r\n\r\n### Bug Fixes\r\n\r\n- invalid access token exception #2525\r\n\r\n\r\n**Full Changelog**: https://github.com/KRTirtho/spotube/compare/v4.0.1...v4.0.2"
+        }
+      ]
     }
   ],
   "news": []

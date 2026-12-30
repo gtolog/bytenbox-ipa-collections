@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import base64
 import hashlib
 import io
 import json
@@ -12,7 +13,6 @@ import urllib.error
 import zipfile
 
 from pathlib import Path
-from urllib.parse import quote
 
 
 # ============================================================
@@ -42,15 +42,14 @@ RAW_BASE = (
     f"{SOURCE_REPO}/{SOURCE_BRANCH}"
 )
 
-# GitHub Pages 地址
-PAGES_BASE = (
-    f"https://{SOURCE_REPO.split('/')[0]}.github.io/"
-    f"{SOURCE_REPO.split('/')[1]}"
-)
-
 
 # ============================================================
 # 应用列表
+#
+# 所有 IPA 均使用上游 GitHub Release 下载地址
+# 不保存 IPA 文件
+# 不创建 IPA 镜像
+# 不创建额外的 GitHub Release
 # ============================================================
 
 APPS = [
@@ -77,7 +76,7 @@ APPS = [
         "repo": "kolbicz/WQFiles",
         "category": "utilities",
         "subtitle": "文件管理与应用数据清理",
-        "asset_pattern": r"(?i)^WQFiles\.ipa$",
+        "asset_pattern": r"(?i)^WQFiles.*\.ipa$",
     },
     {
         "name": "Regitela",
@@ -100,8 +99,8 @@ APPS = [
         "subtitle": "开源跨平台音乐播放器",
         "asset_pattern": r"(?i)^Spotube.*iOS.*\.ipa$",
 
-        # 使用 GitHub Release Tag 作为版本号
-        # 避免 IPA 内版本号始终为 1.0 / 1
+        # 使用 Release Tag 作为版本号
+        # 避免 IPA 内版本始终为 1.0 / 1
         "version_from_tag": True,
     },
 ]
@@ -112,20 +111,26 @@ APPS = [
 # ============================================================
 
 def request_bytes(url, github_api=False):
+
     headers = {
         "User-Agent": "BytenBox-Collections-Updater",
-        "Accept": "application/octet-stream",
+        "Accept": "*/*",
     }
 
     if github_api:
+
         headers["Accept"] = "application/vnd.github+json"
         headers["X-GitHub-Api-Version"] = "2022-11-28"
 
         if GITHUB_TOKEN:
-            headers["Authorization"] = f"Bearer {GITHUB_TOKEN}"
+            headers["Authorization"] = (
+                f"Bearer {GITHUB_TOKEN}"
+            )
 
     for attempt in range(MAX_RETRIES):
+
         try:
+
             req = urllib.request.Request(
                 url,
                 headers=headers
@@ -135,6 +140,7 @@ def request_bytes(url, github_api=False):
                 req,
                 timeout=TIMEOUT
             ) as response:
+
                 return response.read()
 
         except (
@@ -155,6 +161,7 @@ def request_bytes(url, github_api=False):
 
 
 def github_api(path):
+
     data = request_bytes(
         f"https://api.github.com/{path}",
         github_api=True
@@ -187,13 +194,15 @@ def normalize_tag(tag):
 
 def apply_tag_version(info, app, release):
     """
-    对指定应用使用 Release Tag 作为版本号。
+    指定应用使用 Release Tag 作为版本号。
     """
 
     if not app.get("version_from_tag", False):
         return info
 
-    version = normalize_tag(release["tag_name"])
+    version = normalize_tag(
+        release["tag_name"]
+    )
 
     info["version"] = version
     info["buildVersion"] = version
@@ -208,15 +217,17 @@ def apply_tag_version(info, app, release):
 
 def fix_cached_version(old_version, app, release):
     """
-    修复 source.json 中已经缓存的历史版本。
-
-    即使不重新下载 IPA，也能更新 Spotube 的版本号。
+    修复已缓存的 Spotube 版本号。
+    无须重新下载 IPA。
     """
 
     version = old_version.copy()
 
     if app.get("version_from_tag", False):
-        tag_version = normalize_tag(release["tag_name"])
+
+        tag_version = normalize_tag(
+            release["tag_name"]
+        )
 
         version["version"] = tag_version
         version["buildVersion"] = tag_version
@@ -258,7 +269,7 @@ def clean_readme(content):
         content
     )
 
-    # 移除 HTML 图片及标签
+    # 移除 HTML 标签
     content = re.sub(
         r"<[^>]+>",
         "",
@@ -272,20 +283,29 @@ def clean_readme(content):
         content
     )
 
-    content = re.sub(r"[*_`]", "", content)
+    content = re.sub(
+        r"[*_`]",
+        "",
+        content
+    )
 
     paragraphs = []
 
     for line in content.splitlines():
+
         line = line.strip()
 
         if not line:
             continue
 
-        if line.startswith(("#", ">", "|", "---", "===")):
+        if line.startswith(
+            ("#", ">", "|", "---", "===")
+        ):
             continue
 
-        if line.startswith(("- ", "* ", "1. ")):
+        if line.startswith(
+            ("- ", "* ", "1. ")
+        ):
             break
 
         if re.search(r"https?://", line):
@@ -311,6 +331,7 @@ def clean_readme(content):
 def get_readme(repo, chinese=False):
 
     if chinese:
+
         names = [
             "README_ZH-CN.md",
             "README_zh-CN.md",
@@ -318,20 +339,25 @@ def get_readme(repo, chinese=False):
             "README.zh-CN.md",
             "README_CN.md",
         ]
+
     else:
+
         names = ["README.md"]
 
     for name in names:
+
         try:
+
             data = github_api(
                 f"repos/{repo}/contents/{name}"
             )
 
-            import base64
-
             content = base64.b64decode(
                 data["content"]
-            ).decode("utf-8", errors="replace")
+            ).decode(
+                "utf-8",
+                errors="replace"
+            )
 
             description = clean_readme(content)
 
@@ -346,6 +372,11 @@ def get_readme(repo, chinese=False):
 
 # ============================================================
 # Release 资源选择
+#
+# 只接受独立 IPA
+# 不接受 ZIP
+# 不解压 ZIP
+# 不创建 IPA 镜像
 # ============================================================
 
 def select_asset(release, app):
@@ -353,89 +384,72 @@ def select_asset(release, app):
     assets = release.get("assets", [])
     pattern = app.get("asset_pattern")
 
+    excluded = [
+        "trollstore",
+        "troll-store",
+        "simulator",
+        "debug",
+    ]
+
+    # 只保留独立 IPA
+    candidates = [
+        asset
+        for asset in assets
+        if asset["name"].lower().endswith(".ipa")
+        and not any(
+            word in asset["name"].lower()
+            for word in excluded
+        )
+    ]
+
+    if not candidates:
+        return None
+
+    # 优先匹配指定应用的资源名称
     if pattern:
+
         matches = [
-            asset for asset in assets
-            if re.search(pattern, asset["name"])
+            asset
+            for asset in candidates
+            if re.search(
+                pattern,
+                asset["name"]
+            )
         ]
 
         if matches:
-            # 优先选择直接提供的 IPA
+
             matches.sort(
-                key=lambda x: (
-                    not x["name"].lower().endswith(".ipa"),
-                    x["name"].lower()
-                )
+                key=lambda x: x["name"].lower()
             )
 
             return matches[0]
 
-    # 通用 IPA 匹配
-    matches = [
-        asset for asset in assets
-        if asset["name"].lower().endswith(".ipa")
-        and not any(
-            word in asset["name"].lower()
-            for word in [
-                "trollstore",
-                "troll-store",
-                "simulator",
-                "debug",
-            ]
-        )
-    ]
+        # 设置了匹配规则但没有匹配资源时跳过
+        return None
 
-    if matches:
-        return matches[0]
-
-    return None
-
-
-def extract_ipa(data, filename):
-
-    if filename.lower().endswith(".ipa"):
-        return data
-
-    if filename.lower().endswith(".zip"):
-
-        with zipfile.ZipFile(io.BytesIO(data)) as archive:
-
-            candidates = [
-                name for name in archive.namelist()
-                if name.lower().endswith(".ipa")
-                and "__MACOSX/" not in name
-                and "trollstore" not in name.lower()
-            ]
-
-            if not candidates:
-                raise ValueError("ZIP 中没有找到 IPA")
-
-            candidates.sort(
-                key=lambda x: (
-                    "unsigned" not in x.lower(),
-                    len(x)
-                )
-            )
-
-            print(f"  Extract IPA: {candidates[0]}")
-
-            return archive.read(candidates[0])
-
-    raise ValueError("不支持的资源格式")
+    return candidates[0]
 
 
 # ============================================================
 # IPA 信息与图标
+#
+# IPA 仅在内存中处理
+# 只将 PNG 图标保存到 icons/ 目录
+# 不将 IPA 写入磁盘
 # ============================================================
 
 def get_ipa_info(data, app_name):
 
-    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+    with zipfile.ZipFile(
+        io.BytesIO(data)
+    ) as archive:
 
         files = archive.namelist()
 
         plist_files = [
-            name for name in files
+            name
+            for name in files
             if re.fullmatch(
                 r"Payload/[^/]+\.app/Info\.plist",
                 name
@@ -443,10 +457,16 @@ def get_ipa_info(data, app_name):
         ]
 
         if not plist_files:
-            raise ValueError("IPA 中没有找到 Info.plist")
+
+            raise ValueError(
+                "IPA 中没有找到 Info.plist"
+            )
 
         plist_path = plist_files[0]
-        info = plistlib.loads(archive.read(plist_path))
+
+        info = plistlib.loads(
+            archive.read(plist_path)
+        )
 
         app_dir = plist_path.rsplit("/", 1)[0]
 
@@ -469,9 +489,11 @@ def get_ipa_info(data, app_name):
             )
         )
 
-        min_os = info.get(
-            "MinimumOSVersion",
-            "15.0"
+        min_os = str(
+            info.get(
+                "MinimumOSVersion",
+                "15.0"
+            )
         )
 
         icon_candidates = []
@@ -509,7 +531,9 @@ def get_ipa_info(data, app_name):
 
         if icon_candidates:
 
-            icon_file = ICON_DIR / f"{app_name}.png"
+            icon_file = (
+                ICON_DIR / f"{app_name}.png"
+            )
 
             icon_file.write_bytes(
                 archive.read(icon_candidates[0])
@@ -533,6 +557,7 @@ def load_old_source():
     if SOURCE_FILE.exists():
 
         try:
+
             return json.loads(
                 SOURCE_FILE.read_text(
                     encoding="utf-8"
@@ -540,13 +565,16 @@ def load_old_source():
             )
 
         except Exception as exc:
-            print(f"读取旧 source.json 失败: {exc}")
+
+            print(
+                f"读取旧 source.json 失败: {exc}"
+            )
 
     return {}
 
 
 # ============================================================
-# 生成单个应用
+# GitHub Release 应用更新
 # ============================================================
 
 def update_app(app, old_app=None):
@@ -564,13 +592,17 @@ def update_app(app, old_app=None):
     )
 
     releases = [
-        release for release in releases
+        release
+        for release in releases
         if not release.get("draft")
         and not release.get("prerelease")
     ]
 
     if not releases:
-        raise ValueError("没有正式 Release")
+
+        raise ValueError(
+            "没有正式 Release"
+        )
 
     old_versions = (
         old_app.get("versions", [])
@@ -591,50 +623,67 @@ def update_app(app, old_app=None):
         if len(versions) >= MAX_VERSIONS:
             break
 
-        asset = select_asset(release, app)
+        asset = select_asset(
+            release,
+            app
+        )
 
         if not asset:
+
+            print(
+                f"  Skip: {release['tag_name']} "
+                f"(no standalone IPA)"
+            )
+
             continue
 
         download_url = asset["browser_download_url"]
         filename = asset["name"]
 
-        print(f"  Release: {release['tag_name']}")
-        print(f"  Asset: {filename}")
+        print(
+            f"  Release: {release['tag_name']}"
+        )
 
-        # 已存在的版本直接复用
+        print(
+            f"  Asset: {filename}"
+        )
+
+        # ====================================================
+        # 已缓存的版本直接复用
+        # 不重新下载 IPA
+        # ====================================================
+
         if download_url in old_by_url:
 
-            old_version = old_by_url[download_url]
+            old_version = fix_cached_version(
+                old_by_url[download_url],
+                app,
+                release
+            )
 
-            # ZIP 需要重新处理，避免将 ZIP 当成 IPA
-            if not filename.lower().endswith(".zip"):
+            versions.append(old_version)
 
-                # 修复 Spotube 已缓存的版本号
-                old_version = fix_cached_version(
-                    old_version,
-                    app,
-                    release
-                )
+            print("  Reusing cached version")
 
-                versions.append(old_version)
-                continue
+            continue
 
         try:
 
+            # ================================================
+            # 新版本仅下载到内存
+            # 不保存 IPA
+            # 不创建镜像
+            # ================================================
+
             data = request_bytes(download_url)
 
-            ipa_data = extract_ipa(
-                data,
-                filename
-            )
-
+            # 读取 IPA 信息与图标
             info = get_ipa_info(
-                ipa_data,
+                data,
                 name
             )
 
-            # Spotube 等指定应用使用 Release Tag 版本号
+            # Spotube 使用 Release Tag
             info = apply_tag_version(
                 info,
                 app,
@@ -644,41 +693,20 @@ def update_app(app, old_app=None):
             if not latest_info:
                 latest_info = info
 
-            # ZIP 资源必须发布解压后的 IPA
-            # AltStore 不支持直接安装 ZIP
-            if filename.lower().endswith(".zip"):
-
-                ipa_path = (
-                    Path("ipas")
-                    / name
-                    / f"{release['tag_name']}.ipa"
-                )
-
-                ipa_path.parent.mkdir(
-                    parents=True,
-                    exist_ok=True
-                )
-
-                ipa_path.write_bytes(ipa_data)
-
-                download_url = (
-                    f"{RAW_BASE}/"
-                    f"{quote(ipa_path.as_posix(), safe='/')}"
-                )
-
+            # 直接使用上游 Release 下载地址
             version = {
                 "version": info["version"],
                 "buildVersion": info["buildVersion"],
                 "date": release["published_at"],
                 "downloadURL": download_url,
-                "size": len(ipa_data),
+                "size": len(data),
                 "minOSVersion": info["minOSVersion"],
                 "sha256": hashlib.sha256(
-                    ipa_data
+                    data
                 ).hexdigest(),
                 "localizedDescription": (
-                    release.get("body") or
-                    f"{name} {release['tag_name']}"
+                    release.get("body")
+                    or f"{name} {release['tag_name']}"
                 )[:3000],
             }
 
@@ -689,28 +717,55 @@ def update_app(app, old_app=None):
                 f"(build {version['buildVersion']})"
             )
 
+            print(
+                f"  Download URL: {download_url}"
+            )
+
+            # 释放内存中的 IPA
+            del data
+
         except Exception as exc:
-            print(f"  Release failed: {exc}")
+
+            print(
+                f"  Release failed: {exc}"
+            )
+
             continue
 
     if not versions:
-        raise ValueError("没有可用的 IPA 版本")
 
+        raise ValueError(
+            "没有可用的 IPA 版本"
+        )
+
+    # ========================================================
     # 从已有应用恢复元数据
-    if not latest_info and old_app:
+    # ========================================================
 
-        bundle_id = old_app["bundleIdentifier"]
-
-    elif latest_info:
+    if latest_info:
 
         bundle_id = latest_info["bundleIdentifier"]
 
-    else:
-        raise ValueError("无法获取 Bundle ID")
+    elif old_app:
 
+        bundle_id = old_app["bundleIdentifier"]
+
+    else:
+
+        raise ValueError(
+            "无法获取 Bundle ID"
+        )
+
+    # ========================================================
     # README 简介
+    # ========================================================
+
     english = get_readme(repo)
-    chinese = get_readme(repo, chinese=True)
+
+    chinese = get_readme(
+        repo,
+        chinese=True
+    )
 
     description = (
         chinese
@@ -719,21 +774,37 @@ def update_app(app, old_app=None):
     )
 
     if english and chinese:
-        description = f"{chinese}\n\n{english}"
+
+        description = (
+            f"{chinese}\n\n{english}"
+        )
+
+    # ========================================================
+    # 应用图标
+    # ========================================================
 
     icon_path = ICON_DIR / f"{name}.png"
 
     if icon_path.exists():
 
-        icon_url = f"{RAW_BASE}/icons/{name}.png"
+        icon_url = (
+            f"{RAW_BASE}/icons/{name}.png"
+        )
 
     elif old_app:
 
-        icon_url = old_app.get("iconURL", "")
+        icon_url = old_app.get(
+            "iconURL",
+            ""
+        )
 
     else:
 
         icon_url = ""
+
+    # ========================================================
+    # 生成应用信息
+    # ========================================================
 
     result = {
         "name": name,
@@ -750,6 +821,7 @@ def update_app(app, old_app=None):
     print(f"  Updated: {name}")
     print(f"  Bundle ID: {bundle_id}")
     print(f"  Versions: {len(versions)}")
+    print("  IPA mirror: disabled")
 
     return result
 
@@ -792,13 +864,19 @@ def main():
             )
 
             if old_app:
+
                 print("  保留旧版本")
                 new_apps.append(old_app)
 
     if not new_apps:
+
         raise RuntimeError(
             "所有应用更新失败，保留原 source.json"
         )
+
+    # ========================================================
+    # 生成 source.json
+    # ========================================================
 
     source = {
         "name": "BytenBox Collections",
@@ -813,7 +891,10 @@ def main():
         "website": (
             f"https://github.com/{SOURCE_REPO}"
         ),
-        "iconURL": old_source.get("iconURL", ""),
+        "iconURL": old_source.get(
+            "iconURL",
+            ""
+        ),
         "tintColor": "#007AFF",
         "apps": new_apps,
         "news": [],
@@ -831,6 +912,7 @@ def main():
     print("\n========================================")
     print(f"完成，共 {len(new_apps)} 个应用")
     print("source.json 已生成")
+    print("IPA mirror: disabled")
     print("========================================")
 
 

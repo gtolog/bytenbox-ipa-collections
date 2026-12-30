@@ -1,17 +1,19 @@
-name: Update BytenBox Source
+name: Update BytenBox Collections
 
 on:
   schedule:
-    # 每 6 小时检查一次（UTC）
+    # 每 6 小时检查一次
     - cron: '0 */6 * * *'
 
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
-  group: update-ipa-source
+  group: update-bytenbox-collections-source
   cancel-in-progress: false
 
 jobs:
@@ -27,7 +29,17 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Generate BytenBox source
+      - name: Check repository structure
+        run: |
+          pwd
+          ls -la
+
+          if [ ! -f scripts/update.py ]; then
+            echo "::error::scripts/update.py not found"
+            exit 1
+          fi
+
+      - name: Generate collections source
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SOURCE_REPO: ${{ github.repository }}
@@ -35,16 +47,58 @@ jobs:
         run: |
           python scripts/update.py
 
+      - name: Validate source.json
+        run: |
+          python -m json.tool source.json > /dev/null
+
       - name: Commit and push changes
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add source.json icons/
+          git add source.json
+
+          if [ -d icons ]; then
+            git add icons/
+          fi
 
           if git diff --cached --quiet; then
             echo "No changes detected."
           else
-            git commit -m "chore: update bytenbox source"
+            git commit -m "chore: update BariStore source"
             git push
           fi
+
+      - name: Prepare Pages files
+        run: |
+          mkdir -p public
+
+          cp source.json public/
+
+          if [ -d icons ]; then
+            cp -r icons public/
+          fi
+
+          touch public/.nojekyll
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+
+  deploy:
+    needs: update
+
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
